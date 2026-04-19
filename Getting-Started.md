@@ -12,7 +12,7 @@ To use History Stages, ensure you have the following dependencies:
 
 There are two primary ways to define stages:
 
-1.  **In-Game Editor (Recommended):** Accessible via the pause menu or `/history reload`. This tool allows you to pick items and entities directly from the game world or registries.
+1.  **In-Game Editor (Recommended):** Accessible via the pause menu. This tool allows you to pick items and entities directly from the game world or registries.
 2.  **Manual JSON Configuration:** Create `.json` files in the following directories:
     *   Global Stages: `config/historystages/global/`
     *   Individual Stages: `config/historystages/individual/`
