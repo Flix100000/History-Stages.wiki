@@ -6,6 +6,7 @@
 
 ## For Modpack Developers
 *   [Stage Configuration](Stage-Configuration)
+*   [Stage Examples](Stage-Examples)
 *   [In-Game Editor](In-Game-Editor)
 *   [Research System](Research-System)
 *   [Commands & Permissions](Commands-and-Permissions)
