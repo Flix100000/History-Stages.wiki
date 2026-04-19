@@ -1,6 +1,6 @@
 # Welcome to History Stages
 
-**History Stages** is a powerful progression and gatekeeping mod for Minecraft 1.20.1 (Forge), designed to empower modpack creators with unparalleled control over player progression. It enables the implementation of a global "Era" system and highly customizable per-player progression by locking various game elements behind custom research stages.
+**History Stages** is a powerful progression and gatekeeping mod for Minecraft, supporting versions from **1.19.2 up to 1.21.1** (Forge & NeoForge). It is designed to empower modpack creators with unparalleled control over player progression. It enables the implementation of a global "Era" system and highly customizable per-player progression by locking various game elements behind custom research stages.
 
 ## Key Features
 

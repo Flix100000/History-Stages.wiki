@@ -1,33 +1,55 @@
 # Configuration (TOML)
 
-Global mod behavior is controlled via two TOML files located in the `/config` directory. These can also be managed via the in-game config editor (v4.x.x+).
+History Stages provides extensive configuration options to fine-tune its behavior, accessible via two TOML files located in the `/config` directory. These settings are consistent across all supported Minecraft versions (1.19.2 - 1.21.1) and can also be conveniently managed through the in-game config editor (available in v4.x.x+).
 
 ## Common Config (`historystages-common.toml`)
 
-These settings govern server-side game logic and global behaviors:
+This file contains server-side settings that govern core game logic and global behaviors. These settings apply to all players on the server.
 
-| Setting | Default | Description |
+| Setting | Default Value | Description |
 | :--- | :--- | :--- |
-| `lockMobLoot` | `true` | Removes locked items from mob drops. |
-| `lockBlockBreaking` | `true` | Makes locked blocks significantly harder to break. |
-| `lockedBlockBreakSpeedMultiplier` | `0.05` | Multiplier for locked block break speed (e.g., `0.05` makes it 20x slower). |
-| `lockItemUsage` | `true` | Prevents players from using (eating, equipping, attacking with) locked items. |
-| `lockBlockGUI` | `true` | Prevents opening GUIs (chests, furnaces, etc.) of locked blocks. |
-| `researchTimeInSeconds` | `20` | Default research duration in seconds for stages, if not specified in their JSON. |
-| `useToasts` | `true` | Enables advancement-style popup notifications when stages are unlocked. |
-| `useReplacements` | `false` | If `true`, locked items in chests are replaced instead of removed. |
-| `replacementItems` | `[]` | List of item IDs to use as replacements for locked loot. |
+| `showWelcomeMessage` | `true` | Displays a welcome message to players when they first join the server. |
+| `showDebugErrors` | `false` | If `true`, configuration validation errors will be shown in chat, aiding in debugging modpack setups. |
+| `lockMobLoot` | `true` | If `true`, locked items are removed from mob drops, preventing players from obtaining them prematurely. |
+| `lockBlockBreaking` | `true` | If `true`, locked blocks become significantly harder to break and will not drop items. |
+| `lockedBlockBreakSpeedMultiplier` | `0.05` | A multiplier for the break speed of locked blocks. A value of `0.05` means blocks break 20 times slower. |
+| `lockItemUsage` | `true` | If `true`, players are prevented from using (eating, equipping, attacking with) locked items. |
+| `lockEntityItems` | `true` | If `true`, prevents interaction with or breaking of armor stands and item frames containing locked items. |
+| `lockBlockGUI` | `true` | If `true`, prevents players from opening GUIs (e.g., chests, furnaces, crafting tables) of locked blocks. |
+| `lockContainerInteraction` | `true` | If `true`, prevents moving individually-locked items within containers. |
+| `lockEnchanting` | `true` | If `true`, prevents applying locked enchantments via anvils and enchanting tables. |
+| `broadcastChat` | `true` | If `true`, unlock/lock messages are broadcast to all players on the server. |
+| `unlockMessageFormat` | `"&aNew Era: {stage}"` | Customizes the format of the global unlock message. Supports `{stage}` placeholder and Minecraft color codes (`&a`, `&b`, etc.). |
+| `individualUnlockMessageFormat` | `"&a{player} unlocked: {stage}"` | Customizes the format of individual unlock messages. Supports `{player}` and `{stage}` placeholders. |
+| `useActionbar` | `true` | If `true`, messages (unlocks, blocked actions) are displayed in the actionbar. |
+| `useSounds` | `true` | If `true`, plays notification sounds for unlocks and blocked actions. |
+| `useToasts` | `true` | If `true`, displays advancement-style toast popups for unlocks. |
+| `researchTimeInSeconds` | `20` | The default research duration in seconds for stages. This value is used if `research_time` is not specified in a stage's JSON file or is set to `0`. |
+| `enableRuntimeLogging` | `false` | If `true`, enables comprehensive runtime event logging to a file, tracking stage changes, blocked actions, and inventory issues for debugging. |
+| `useReplacements` | `false` | If `true`, locked items found in chests or mob drops will be replaced by items from `replacementItems` or `replacementTag` instead of being removed. |
+| `replacementItems` | `[]` | A list of item IDs (e.g., `minecraft:stick`) that can be used as replacements for locked loot when `useReplacements` is `true`. |
+| `replacementTag` | `""` | An item tag (e.g., `forge:dusts/stone`) that can be used as a fallback for loot replacement if `replacementItems` is empty or exhausted. |
 
 ## Client Config (`historystages-client.toml`)
 
-These settings control client-side display and feedback for individual players:
+This file contains client-side settings that control visual display and feedback for individual players. These settings can be adjusted by each player.
 
-*   **`hideInJei`:** If `true`, locked items are completely hidden in JEI/EMI. If `false`, they are shown with a lock overlay.
-*   **`showTooltips`:** Controls whether information tooltips are displayed on locked items.
-*   **`showLockIcons`:** Displays a padlock icon overlay on locked items in inventories and JEI (auto-disabled with EMI).
-*   **`jadeShowInfo`:** Controls the display of History Stages information within Jade tooltips.
-*   **Feedback:** Configurable actionbar and chat messages for when players attempt to access locked content.
+| Setting | Default Value | Description |
+| :--- | :--- | :--- |
+| `hideInJei` | `false` | If `true`, locked items are completely hidden from JEI/EMI. If `false`, they are shown with a lock overlay. |
+| `showTooltips` | `true` | If `true`, information tooltips (e.g., required stage name) are displayed on locked items. |
+| `showStageName` | `true` | If `true`, the required stage name is included in tooltips for locked items. |
+| `showAllUntilComplete` | `false` | If `true`, all required stages for an item are shown in tooltips until the item is unlocked. |
+| `showLockIcons` | `true` | If `true`, displays a padlock icon overlay on locked items in inventories and JEI (automatically disabled if EMI is present). |
+| `jadeShowInfo` | `true` | If `true`, History Stages information is displayed within Jade tooltips for locked blocks/entities. |
+| `jadeStageName` | `true` | If `true`, the required stage name is shown in Jade tooltips. |
+| `jadeShowAllUntilComplete` | `false` | If `true`, all required stages are shown in Jade tooltips until the item is unlocked. |
+| `dimensionLockFeedback` | `"ACTIONBAR"` | Controls feedback for dimension locking (`"ACTIONBAR"`, `"CHAT"`, or `"NONE"`). |
+| `mobLockFeedback` | `"ACTIONBAR"` | Controls feedback for mob locking (`"ACTIONBAR"`, `"CHAT"`, or `"NONE"`). |
 
-## Loot Replacement
+## Debugging and Logging
 
-You can configure the mod to replace locked items in chests with alternatives rather than just deleting them. This is managed via the `useReplacements` toggle and the `replacementItems` list in the common config.
+History Stages includes a two-tier logging system to assist modpack creators and developers:
+
+*   **Load-time Diagnostic Reports (`debug-*.log`):** These reports provide comprehensive config validation and registry checks, listing both global and individual stages. They are invaluable for identifying issues during modpack startup.
+*   **Runtime Event Logs (`runtime-*.log`):** These logs track stage changes, blocked actions, and inventory issues in real-time, offering detailed insights into player progression and potential conflicts. Enable `enableRuntimeLogging` in `historystages-common.toml` to activate. |
