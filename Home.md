@@ -1,22 +1,35 @@
-# Welcome to History Stages
+# History Stages Wiki
 
-**History Stages** is a powerful progression and gatekeeping mod for Minecraft, supporting versions from **1.19.2 up to 1.21.1** (Forge & NeoForge). It is designed to empower modpack creators with unparalleled control over player progression. It enables the implementation of a global "Era" system and highly customizable per-player progression by locking various game elements behind custom research stages.
+**History Stages** is a progression and gatekeeping mod for Minecraft, supporting versions **1.19.2 through 1.21.1** on both Forge and NeoForge. It provides a framework for modpack creators to implement custom progression systems by locking game content behind research stages.
 
-## Key Features
+## Core Mechanics
 
-History Stages offers a robust set of features to build immersive and challenging progression systems:
+The mod operates on two primary progression models:
 
-| Feature | Description | Target Audience |
-| :--- | :--- | :--- |
-| **Dual Progression Modes** | Supports both **Global Stages** (server-wide unlocks for all players) and **Individual Stages** (UUID-based per-player progression). This allows for collaborative and personal quest lines within the same modpack. | Modpack Developers |
-| **Deep Content Gating** | Lock a wide array of game content including items, recipes, item tags, entire mod IDs, dimensions, mob spawning/attacking, loot tables, block GUIs, enchantments, and armor stands/item frames. | Modpack Developers |
-| **In-Game Editor** | A comprehensive graphical user interface for creating, editing, duplicating, and deleting stages directly within Minecraft, eliminating the need for manual JSON file editing. | Modpack Developers |
-| **Immersive Research System** | Players unlock stages by physically interacting with **Research Pedestals** using **Research Scrolls**, providing a tangible, in-world progression ritual. | Modpack Developers |
-| **Extensive Mod Integrations** | Seamlessly integrates with popular mods like JEI/EMI (recipe overlays), Jade (in-game tooltips), and FTB Quests (custom task and reward types). | Modpack Developers |
-| **NBT-Specific Locking** | Granular control over item locking by specifying exact NBT (Named Binary Tag) criteria, useful for enchanted books or complex mod items. | Modpack Developers |
-| **Developer API & Events** | Provides Forge events for KubeJS, CraftTweaker, and other mod integrations, allowing for custom scripting and advanced mod interactions. | Mod Developers |
+*   **Global Stages:** Progression is shared across the entire server. When a stage is unlocked, its content becomes available to all players simultaneously.
+*   **Individual Stages:** Progression is tracked per player using UUIDs. Each player must unlock stages independently.
 
----
+These two modes can be used simultaneously within the same modpack.
+
+## Content Locking Capabilities
+
+History Stages allows for the restriction of various game elements until specific stages are unlocked:
+
+*   **Items & Blocks:** Prevent usage, equipping, or interaction.
+*   **Recipes:** Display a "Locked" overlay in recipe viewers (JEI/EMI) instead of hiding them.
+*   **Tags & Mods:** Lock entire item tags or all items from specific mod IDs.
+*   **NBT Data:** Lock items based on specific NBT criteria (e.g., specific enchantments).
+*   **Dimensions:** Restrict access to specific dimensions.
+*   **Entities:** Prevent players from attacking specific mobs (`attacklock`) or prevent mobs from spawning entirely (`spawnlock`).
+*   **Loot:** Remove or replace locked items in chest loot and mob drops.
+*   **Block Interactions:** Prevent opening GUIs of locked blocks (e.g., chests, furnaces) and significantly reduce mining speed.
+
+## Configuration and Management
+
+Modpack creators can define stages and manage configurations through two methods:
+
+1.  **In-Game Editor:** A graphical interface accessible via the pause menu (requires OP permissions) for creating and modifying stages without editing files directly.
+2.  **JSON Configuration:** Manual editing of `.json` files located in the `config/historystages/global/` and `config/historystages/individual/` directories.
 
 ## License & Authors
 

@@ -1,32 +1,32 @@
 # Research System
 
-History Stages moves progression beyond simple menus, offering a tangible, in-world research experience that adds depth and immersion to your modpack. This system is fully functional across all supported Minecraft versions (1.19.2 - 1.21.1).
+History Stages implements an in-world research system for stage progression, designed to integrate seamlessly into modpacks across supported Minecraft versions (1.19.2 - 1.21.1).
 
 ## The Research Pedestal
 
-The Research Pedestal is the central block for stage progression. It serves as the player's interaction point for unlocking new eras and content.
+The Research Pedestal functions as the primary interaction point for stage progression:
 
-*   **Activation:** Players initiate the research process by placing a **Research Scroll** into the pedestal.
-*   **Visual Feedback:** While actively researching, the pedestal emits light (light level 13), providing a clear visual cue of ongoing progress. The progress is also visible in the pedestal's GUI.
-*   **Progress Persistence:** Research progress is saved directly to the scroll item's NBT data. This allows players to pause research, remove the scroll, and resume later without losing any progress.
+*   **Activation:** Research is initiated by placing a **Research Scroll** into the pedestal.
+*   **Visual Indicators:** While active, the pedestal emits light (light level 13) and displays research progress within its GUI.
+*   **Progress Persistence:** Research progress is stored directly within the scroll item's NBT data. This allows players to interrupt and resume research without loss of progress.
 
 ## Research Scrolls
 
-Research Scrolls are the key to unlocking stages. History Stages offers different types of scrolls to cater to various progression designs:
+Research Scrolls are key items for unlocking stages. Different types of scrolls facilitate various progression designs:
 
 | Scroll Type | Description |
 | :--- | :--- |
-| **Stage Scroll** | These scrolls are tied to a specific stage ID (e.g., `"bronze_age"`). Upon successful research, the corresponding stage is unlocked. |
-| **Individual Scroll** | These scrolls are UUID-bound to a specific player. Only the owner of the scroll can research it in a pedestal, enabling personalized progression paths and story-driven experiences. |
-| **Creative Scroll** | A special scroll that, when researched, instantly unlocks all available stages. This is primarily intended for testing or creative mode use. |
+| **Stage Scroll** | Linked to a specific stage ID (e.g., `"bronze_age"`). Completing research with this scroll unlocks the corresponding stage. |
+| **Individual Scroll** | Bound to a specific player via UUID. Only the designated owner can use this scroll for research, enabling personalized progression paths. |
+| **Creative Scroll** | A special scroll that, when researched, instantly unlocks all available stages. This is intended for testing or creative mode use. |
 
-## Obtaining Scrolls
+## Scroll Acquisition
 
-History Stages intentionally ships **without default crafting recipes** for the Research Pedestal or Research Scrolls. This design choice provides modpack creators with complete flexibility to integrate these crucial items into their pack's unique progression narrative. Modpack creators are expected to define how players acquire these items using various methods:
+History Stages does not provide default crafting recipes for the Research Pedestal or Research Scrolls. Modpack creators are responsible for defining how these items are obtained within their modpack's progression system. Common methods include:
 
-*   **FTB Quests:** Distribute scrolls as rewards for completing specific questlines, guiding players through your intended progression.
-*   **Loot Tables:** Add scrolls as rare drops from mobs, or as valuable treasures found in dungeon chests or other structures, encouraging exploration.
-*   **Custom Recipes:** Utilize scripting mods like [KubeJS](https://www.curseforge.com/minecraft/mc-mods/kubejs) or [CraftTweaker](https://www.curseforge.com/minecraft/mc-mods/crafttweaker), or even datapacks, to create custom crafting recipes that fit your modpack's theme.
-*   **Admin Commands:** For administrative purposes or testing, scrolls can be given directly to players using the command:
+*   **FTB Quests:** Scrolls can be distributed as rewards for completing questlines.
+*   **Loot Tables:** Scrolls can be added as drops from mobs or as treasure in structures.
+*   **Custom Recipes:** Scripting mods such as [KubeJS](https://www.curseforge.com/minecraft/mc-mods/kubejs) or [CraftTweaker](https://www.curseforge.com/minecraft/mc-mods/crafttweaker), or datapacks, can be used to create custom crafting recipes.
+*   **Admin Commands:** For administrative purposes or testing, scrolls can be given to players using the command:
     `/give @s historystages:research_scroll{StageResearch:"your_stage_id"}`
-    (Replace `"your_stage_id"` with the actual ID of the stage you wish to link to the scroll, e.g., `"bronze_age"`).
+    (Replace `"your_stage_id"` with the actual ID of the stage to be linked to the scroll, e.g., `"bronze_age"`).

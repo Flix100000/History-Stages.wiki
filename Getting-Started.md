@@ -1,28 +1,28 @@
 # Getting Started with History Stages
 
-History Stages is a versatile progression and gatekeeping mod designed for Minecraft modpack creators. It offers a powerful framework to guide players through custom eras and progression paths, supporting various Minecraft versions from **1.19.2 to 1.21.1** on both **Forge** and **NeoForge** platforms.
+History Stages is a versatile progression and gatekeeping mod for Minecraft, supporting versions **1.19.2 through 1.21.1** on both **Forge** and **NeoForge** platforms. This document outlines the installation process and initial steps for creating stages.
 
 ## Installation
 
-To integrate History Stages into your modpack, ensure you have the following dependencies:
+To integrate History Stages into a modpack, the following dependencies are required:
 
-*   **Required:** [Lootr](https://modrinth.com/mod/lootr) (CurseForge: [Lootr](https://www.curseforge.com/minecraft/mc-mods/lootr)). Lootr is essential for ensuring correct handling of locked chest contents in multiplayer environments, preventing exploits and maintaining progression integrity.
+*   **Required:** [Lootr](https://modrinth.com/mod/lootr) (CurseForge: [Lootr](https://www.curseforge.com/minecraft/mc-mods/lootr)). Lootr is necessary for the correct handling of locked chest contents in multiplayer environments.
 *   **Recommended:**
-    *   [JEI (Just Enough Items)](https://www.curseforge.com/minecraft/mc-mods/jei) or [EMI (Everything Modded Items)](https://modrinth.com/mod/emi) for visual recipe overlays. These mods allow players to see locked recipes with a clear "Locked" indicator instead of them being hidden entirely.
-    *   [Jade](https://modrinth.com/mod/jade) (CurseForge: [Jade](https://www.curseforge.com/minecraft/mc-mods/jade)) for enhanced in-game tooltips. Jade displays required stage information directly when players look at locked blocks, entities, armor stands, or item frames.
+    *   [JEI (Just Enough Items)](https://www.curseforge.com/minecraft/mc-mods/jei) or [EMI (Everything Modded Items)](https://modrinth.com/mod/emi) for visual recipe overlays. These mods display locked recipes with a "Locked" indicator.
+    *   [Jade](https://modrinth.com/mod/jade) (CurseForge: [Jade](https://www.curseforge.com/minecraft/mc-mods/jade)) for enhanced in-game tooltips. Jade displays required stage information when players look at locked blocks, entities, armor stands, or item frames.
 
-## Creating Your First Stage
+## Creating Stages
 
-History Stages provides two primary methods for defining and managing stages, catering to different workflows:
+Stages can be defined and managed using two methods:
 
-1.  **In-Game Editor (Recommended for Modpack Creators):** This is the most user-friendly and efficient method. The editor allows you to create, modify, duplicate, and delete stages directly within Minecraft. It features searchable lists for items, recipes, entities, and dimensions, and includes a visual NBT editor for advanced item locking. Access the editor via a dedicated button in the pause menu (requires OP) or by using the `/history reload` command.
-2.  **Manual JSON Configuration:** For those who prefer direct file manipulation or version control, stages can be defined using `.json` files. After running the game once with History Stages installed, the necessary directories will be created:
-    *   **Global Stages:** Place `.json` files in `config/historystages/global/`. These stages, once unlocked, apply to all players on the server.
-    *   **Individual Stages:** Place `.json` files in `config/historystages/individual/`. These stages track progression on a per-player basis, with UUID-based persistence.
+1.  **In-Game Editor (Recommended for Modpack Creators):** This graphical interface allows for the creation, modification, duplication, and deletion of stages directly within Minecraft. It includes searchable lists for items, recipes, entities, and dimensions, as well as a visual NBT editor for advanced item locking. The editor is accessible via a dedicated button in the pause menu (requires OP permissions).
+2.  **Manual JSON Configuration:** Stages can be defined by creating `.json` files in specific directories after the game has been run once with History Stages installed:
+    *   **Global Stages:** Files are placed in `config/historystages/global/`. These stages apply to all players on the server.
+    *   **Individual Stages:** Files are placed in `config/historystages/individual/`. These stages track progression on a per-player basis.
 
 ### Example Stage Configuration (JSON)
 
-Below is an example of a basic "Bronze Age" stage that locks iron-related content. This demonstrates the structure and common fields used in a stage definition:
+An example of a basic "Bronze Age" stage that locks iron-related content:
 
 ```json
 {
@@ -34,11 +34,11 @@ Below is an example of a basic "Bronze Age" stage that locks iron-related conten
 }
 ```
 
-Once this stage is loaded and active, players will be prevented from using or seeing iron ingots and crafting iron pickaxes (depending on your configuration settings) until the "Bronze Age" stage has been successfully unlocked.
+Upon loading and activation, players will be prevented from using or accessing iron ingots and crafting iron pickaxes until the "Bronze Age" stage is unlocked.
 
-## Important Note on Recipes
+## Research Pedestal and Scroll Recipes
 
-History Stages intentionally ships **without default crafting recipes** for the **Research Pedestal** or **Research Scrolls**. This design choice gives modpack creators complete freedom to integrate these crucial items into their pack's unique progression narrative. You are expected to define how players acquire these items using tools such as:
+History Stages does not include default crafting recipes for the **Research Pedestal** or **Research Scrolls**. Modpack creators are responsible for defining how these items are acquired within their modpack. This can be achieved using:
 
 *   **KubeJS**
 *   **CraftTweaker**

@@ -4,7 +4,7 @@ Each stage in History Stages is defined by a JSON file, allowing for granular co
 
 ## Configuration Fields
 
-Below is a comprehensive list of fields available in a stage JSON file, along with their types, descriptions, and examples. Modpack creators can leverage these fields to define intricate progression rules.
+Below is a comprehensive list of fields available in a stage JSON file, along with their types, descriptions, and examples. These fields enable modpack creators to define progression rules.
 
 | Field | Type | Description | Example |
 | :--- | :--- | :--- | :--- |
@@ -22,7 +22,7 @@ Below is a comprehensive list of fields available in a stage JSON file, along wi
 
 ### NBT-Specific Item Locking
 
-History Stages provides powerful NBT-based locking, allowing modpack creators to target items with extreme precision. This is invaluable for scenarios involving enchanted books, potions with specific effects, or complex mod items with unique NBT data.
+History Stages provides NBT-based locking, allowing modpack creators to target items with precision. This is applicable for enchanted books, potions with specific effects, or complex mod items with unique NBT data.
 
 ```json
 {

@@ -1,6 +1,6 @@
 # Configuration (TOML)
 
-History Stages provides extensive configuration options to fine-tune its behavior, accessible via two TOML files located in the `/config` directory. These settings are consistent across all supported Minecraft versions (1.19.2 - 1.21.1) and can also be conveniently managed through the in-game config editor (available in v4.x.x+).
+History Stages provides extensive configuration options to fine-tune its behavior, accessible via two TOML files located in the `/config` directory. These settings are consistent across all supported Minecraft versions (1.19.2 - 1.21.1) and can also be managed through the in-game config editor (available in v4.x.x+).
 
 ## Common Config (`historystages-common.toml`)
 
@@ -8,11 +8,11 @@ This file contains server-side settings that govern core game logic and global b
 
 | Setting | Default Value | Description |
 | :--- | :--- | :--- |
-| `showWelcomeMessage` | `true` | Displays a welcome message to players when they first join the server. |
-| `showDebugErrors` | `false` | If `true`, configuration validation errors will be shown in chat, aiding in debugging modpack setups. |
-| `lockMobLoot` | `true` | If `true`, locked items are removed from mob drops, preventing players from obtaining them prematurely. |
+| `showWelcomeMessage` | `true` | Controls the display of a welcome message to players upon joining the server. |
+| `showDebugErrors` | `false` | If `true`, configuration validation errors are displayed in chat, assisting in debugging modpack setups. |
+| `lockMobLoot` | `true` | If `true`, locked items are removed from mob drops. |
 | `lockBlockBreaking` | `true` | If `true`, locked blocks become significantly harder to break and will not drop items. |
-| `lockedBlockBreakSpeedMultiplier` | `0.05` | A multiplier for the break speed of locked blocks. A value of `0.05` means blocks break 20 times slower. |
+| `lockedBlockBreakSpeedMultiplier` | `0.05` | A multiplier for the break speed of locked blocks. A value of `0.05` results in blocks breaking 20 times slower. |
 | `lockItemUsage` | `true` | If `true`, players are prevented from using (eating, equipping, attacking with) locked items. |
 | `lockEntityItems` | `true` | If `true`, prevents interaction with or breaking of armor stands and item frames containing locked items. |
 | `lockBlockGUI` | `true` | If `true`, prevents players from opening GUIs (e.g., chests, furnaces, crafting tables) of locked blocks. |
@@ -51,5 +51,5 @@ This file contains client-side settings that control visual display and feedback
 
 History Stages includes a two-tier logging system to assist modpack creators and developers:
 
-*   **Load-time Diagnostic Reports (`debug-*.log`):** These reports provide comprehensive config validation and registry checks, listing both global and individual stages. They are invaluable for identifying issues during modpack startup.
-*   **Runtime Event Logs (`runtime-*.log`):** These logs track stage changes, blocked actions, and inventory issues in real-time, offering detailed insights into player progression and potential conflicts. Enable `enableRuntimeLogging` in `historystages-common.toml` to activate. |
+*   **Load-time Diagnostic Reports (`debug-*.log`):** These reports provide comprehensive config validation and registry checks, listing both global and individual stages. They are used for identifying issues during modpack startup.
+*   **Runtime Event Logs (`runtime-*.log`):** These logs track stage changes, blocked actions, and inventory issues in real-time. They offer insights into player progression and potential conflicts. Enable `enableRuntimeLogging` in `historystages-common.toml` to activate. |
