@@ -1,6 +1,6 @@
 """# Commands & Permissions
 
-History Stages provides a set of administrative commands for managing stages, configurations, and player progression. These commands are available across all supported Minecraft versions (1.19.2 - 1.21.1) and are intended for server operators and modpack developers.
+History Stages provides a set of administrative commands for managing stages, configurations, and player progression. These commands are intended for server operators and modpack developers.
 
 All administrative commands require **Permission Level 2 (OP)** and utilize the `/history` prefix.
 

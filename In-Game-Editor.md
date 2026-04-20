@@ -1,6 +1,6 @@
 # In-Game Editor
 
-History Stages features a comprehensive in-game suite for modpack creators, streamlining the management of progression. This editor was introduced in version 3.x.x and received substantial enhancements in version 4.x.x, offering functionality across all supported Minecraft versions (1.19.2 - 1.21.1).
+History Stages features a comprehensive in-game suite for modpack creators, streamlining the management of progression.
 
 ## Key Capabilities
 

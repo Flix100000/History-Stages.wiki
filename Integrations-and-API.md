@@ -1,6 +1,6 @@
 # Integrations & API
 
-History Stages is designed to integrate with other popular Minecraft mods and provides an API for mod developers. This section covers compatibility and extensibility across all supported Minecraft versions (1.19.2 - 1.21.1).
+History Stages is designed to integrate with other popular Minecraft mods and provides an API for mod developers. This section covers compatibility and extensibility.
 
 ## Mod Integrations (For Modpack Developers)
 

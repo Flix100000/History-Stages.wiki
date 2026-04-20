@@ -1,6 +1,6 @@
 # Research System
 
-History Stages implements an in-world research system for stage progression, designed to integrate seamlessly into modpacks across supported Minecraft versions (1.19.2 - 1.21.1).
+History Stages implements an in-world research system for stage progression, designed to integrate seamlessly into modpacks.
 
 ## The Research Pedestal
 

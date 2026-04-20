@@ -1,6 +1,6 @@
 # Getting Started with History Stages
 
-History Stages is a versatile progression and gatekeeping mod for Minecraft, supporting versions **1.19.2 through 1.21.1** on both **Forge** and **NeoForge** platforms. This document outlines the installation process and initial steps for creating stages.
+History Stages is a versatile progression and gatekeeping mod for Minecraft on both **Forge** and **NeoForge** platforms. This document outlines the installation process and initial steps for creating stages.
 
 ## Installation
 

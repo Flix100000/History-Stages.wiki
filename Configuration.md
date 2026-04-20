@@ -1,6 +1,6 @@
 # Configuration (TOML)
 
-History Stages provides extensive configuration options to fine-tune its behavior, accessible via two TOML files located in the `/config` directory. These settings are consistent across all supported Minecraft versions (1.19.2 - 1.21.1) and can also be managed through the in-game config editor (available in v4.x.x+).
+History Stages provides extensive configuration options to fine-tune its behavior, accessible via two TOML files located in the `/config` directory. These settings can also be managed through the in-game config editor.
 
 ## Common Config (`historystages-common.toml`)
 
