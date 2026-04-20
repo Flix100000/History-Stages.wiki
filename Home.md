@@ -4,13 +4,15 @@
 
 ## Core Mechanics
 
-The mod operates on two primary progression models:
+History Stages offers a flexible progression system built around three core models, which can be seamlessly combined within the same modpack:
 
-*   **Global Stages:** Progression is shared across the entire server. When a stage is unlocked, its content becomes available to all players simultaneously.
-*   **Individual Stages:** Progression is tracked per player using UUIDs. Each player must unlock stages independently.
-*   **Dual-Phase Stages:** Items, tags, or mods that appear in both a global and an individual stage are automatically dual-phase locked. Phase 1 (global): the item is locked for everyone until all paired global stages are unlocked. Phase 2 (individual): once the global phase is complete, the item is locked per-player until that player unlocks their individual stage. Dual-phase entries are marked with `[Dual]` in the editor and shown with a dedicated lock icon in inventories.
-
-These modes can be used simultaneously within the same modpack.
+*   **Global Stages:** These stages act as server-wide "Eras". Progression is shared among all players. Once a global stage is unlocked, its associated content becomes instantly accessible to everyone on the server.
+*   **Individual Stages:** These stages provide personalized progression paths. Unlocks are tracked per player using their unique UUID, meaning each player must research and unlock these stages independently.
+*   **Dual-Phase Stages:** This hybrid model automatically activates when an item, tag, or mod is assigned to both a global and an individual stage. It creates a two-step unlocking process:
+    *   **Phase 1 (Global Lock):** The content remains locked for everyone until the associated global stage is unlocked server-wide.
+    *   **Phase 2 (Individual Lock):** Even after the global stage is unlocked, the content remains locked for each player until they personally unlock their corresponding individual stage.
+    
+    *Note: Dual-phase entries are clearly marked with a `[Dual]` badge in the in-game editor and feature a distinct lock icon in player inventories.*
 
 ## Content Locking Capabilities
 

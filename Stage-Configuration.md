@@ -59,13 +59,18 @@ Modpack creators can define how players interact with specific entities through 
 
 ### Stage Dependencies
 
-Stages can require prerequisites before they can be unlocked. These dependencies are configured via a visual Dependency Editor in the in-game stage editor and are validated client-server. Multiple dependencies can be grouped; all must be met before the stage can be unlocked.
+To create a structured progression path, stages can be configured with prerequisites that must be fulfilled before they can be unlocked. These dependencies are managed through the visual Dependency Editor within the in-game stage editor, ensuring seamless client-server validation.
 
-Each entry has a `type` field and type-specific parameters:
-*   **`xp_level`**: Requires reaching a minimum XP level. Parameters: `level` (integer).
-*   **`entity_kills`**: Requires killing a number of specific entities. Parameters: `entity` (entity ID), `count` (integer).
-*   **`statistic`**: Requires reaching a value in a Minecraft statistic. Parameters: `stat` (statistic ID), `value` (integer).
-*   **`individual_stage`**: Requires another individual stage to be unlocked for this player. Parameters: `stage` (stage ID).
+Modpack creators can group multiple dependencies together. When grouped, all conditions within the group must be met to satisfy the requirement. The system supports several dependency types, each defined by a specific `type` field and associated parameters:
+
+*   **`xp_level`**: Requires the player to reach a specified minimum experience level.
+    *   *Parameters:* `level` (integer)
+*   **`entity_kills`**: Requires the player to defeat a specific number of a designated entity type.
+    *   *Parameters:* `entity` (entity ID, e.g., `minecraft:zombie`), `count` (integer)
+*   **`statistic`**: Requires the player to achieve a certain value in any tracked Minecraft statistic.
+    *   *Parameters:* `stat` (statistic ID, e.g., `minecraft:play_time`), `value` (integer)
+*   **`individual_stage`**: Requires the player to have already unlocked another specific individual stage.
+    *   *Parameters:* `stage` (stage ID)
 
 ### Ignored Files
 
