@@ -18,15 +18,6 @@ The in-game editor provides a powerful set of tools for stage management, allowi
 1.  Access to the editor requires **Permission Level 2 (OP)** on the server or in single-player mode.
 2.  The editor can be opened via a dedicated button located in the **Pause Menu**.
 
-## Interface Enhancements
-
-The editor interface has been continuously refined to improve usability:
-
-*   **Searchable Filter Bar:** Facilitates quick location of specific stages by their display name or internal ID.
-*   **Dedicated Exceptions Tab:** Provides a clear space for managing mod-level item exclusions.
-*   **Scrollable Tab Bar:** Ensures smooth navigation between different configuration sections, even when many tabs are active.
-*   **Per-Stage Granular Toggles:** Allows fine-tuning of specific behaviors like block breaking, item usage, and notification settings on a per-stage basis.
-
 ## Multiplayer Synchronization
 
 In multiplayer environments, changes made through the in-game editor are saved immediately and synchronized across all connected administrators, ensuring consistent configurations.
