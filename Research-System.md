@@ -9,6 +9,8 @@ The Research Pedestal functions as the primary interaction point for stage progr
 *   **Activation:** Research is initiated by placing a **Research Scroll** into the pedestal.
 *   **Visual Indicators:** While active, the pedestal emits light (light level 13) and displays research progress within its GUI.
 *   **Progress Persistence:** Research progress is stored directly within the scroll item's NBT data. This allows players to interrupt and resume research without loss of progress.
+*   **Dependencies:** The pedestal GUI expands dynamically to show a dependency side panel with a checklist of all required conditions. Items and XP can be deposited directly into the pedestal to satisfy deposit-based dependencies.
+*   **Owner Protection:** Only the scroll owner can interact with their scroll slot in the pedestal.
 
 ## Research Scrolls
 
@@ -17,7 +19,7 @@ Research Scrolls are key items for unlocking stages. Different types of scrolls 
 | Scroll Type | Description |
 | :--- | :--- |
 | **Stage Scroll** | Linked to a specific stage ID (e.g., `"bronze_age"`). Completing research with this scroll unlocks the corresponding stage. |
-| **Individual Scroll** | Bound to a specific player via UUID. Only the designated owner can use this scroll for research, enabling personalized progression paths. |
+| **Individual Scroll** | Bound to a specific player via UUID. Only the designated owner can use this scroll for research, enabling personalized progression paths. Individual scrolls show the owner's name in the tooltip and pedestal GUI. Locked individual scroll slots are grayed out for other players. |
 | **Creative Scroll** | A special scroll that, when researched, instantly unlocks all available stages. This is intended for testing or creative mode use. |
 
 ## Scroll Acquisition

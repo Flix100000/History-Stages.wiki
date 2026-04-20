@@ -7,9 +7,10 @@ History Stages features a comprehensive in-game suite for modpack creators, stre
 The in-game editor provides a powerful set of tools for stage management:
 
 *   **Stage Management:** Create new stages, edit existing ones, duplicate stages for quick iteration, and delete stages directly within Minecraft.
-*   **Searchable Registries:** Efficiently find and select items, recipes, entities, and dimensions using built-in search bars and filterable lists. This includes both registry browsing and direct player inventory selection.
+*   **Searchable Registries:** Efficiently find and select items, recipes, entities, dimensions, and structures using built-in search bars and filterable lists. This includes both registry browsing and direct player inventory selection.
+*   **Dependency Editor:** A visual editor for configuring stage prerequisites (Entity Kills, XP Levels, Statistics, Individual Stages) and grouping them.
 *   **NBT Editor:** A dedicated visual editor for defining complex NBT (Named Binary Tag) criteria for item locking. This feature includes autocompletion and validation warnings.
-*   **Validation & Overlap Warnings:** The editor identifies and warns about potential overlaps between global and individual stages, contributing to logical consistency in modpack progression.
+*   **Validation & Overlap Warnings:** The editor identifies and warns about potential overlaps between global and individual stages, contributing to logical consistency in modpack progression. Dual-phase entries are marked with `[Dual]`.
 *   **Config Editor:** Access and modify all mod settings (from `historystages-common.toml` and `historystages-client.toml`) directly within the game. Settings are organized by categories and include a reset-to-defaults option.
 
 ## Accessing the Editor

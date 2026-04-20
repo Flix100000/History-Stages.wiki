@@ -13,6 +13,13 @@ This file contains server-side settings that govern core game logic and global b
 | `lockMobLoot` | `true` | If `true`, locked items are removed from mob drops. |
 | `lockBlockBreaking` | `true` | If `true`, locked blocks become significantly harder to break and will not drop items. |
 | `lockedBlockBreakSpeedMultiplier` | `0.05` | A multiplier for the break speed of locked blocks. A value of `0.05` results in blocks breaking 20 times slower. |
+| `structureCheckInterval` | `20` | Interval in ticks for checking if a player is inside a locked structure. |
+| `structureMessageEnabled` | `true` | If `true`, sends a message when a player enters a locked structure. |
+| `structureLockMessageFormat` | `"&cYou need {stage} to enter {structure}"` | Customizes the format of the structure lock message. Supports `{stage}` and `{structure}` placeholders. |
+| `structureLockInChat` | `false` | If `true`, structure lock messages are sent to chat instead of the actionbar. |
+| `structureDamageEnabled` | `false` | If `true`, players take damage while inside a locked structure. |
+| `structureDamageAmount` | `1.0` | Amount of damage dealt per interval when inside a locked structure. |
+| `structureDamageInterval` | `40` | Interval in ticks between damage ticks when inside a locked structure. |
 | `lockItemUsage` | `true` | If `true`, players are prevented from using (eating, equipping, attacking with) locked items. |
 | `lockEntityItems` | `true` | If `true`, prevents interaction with or breaking of armor stands and item frames containing locked items. |
 | `lockBlockGUI` | `true` | If `true`, prevents players from opening GUIs (e.g., chests, furnaces, crafting tables) of locked blocks. |
@@ -24,7 +31,9 @@ This file contains server-side settings that govern core game logic and global b
 | `useActionbar` | `true` | If `true`, messages (unlocks, blocked actions) are displayed in the actionbar. |
 | `useSounds` | `true` | If `true`, plays notification sounds for unlocks and blocked actions. |
 | `useToasts` | `true` | If `true`, displays advancement-style toast popups for unlocks. |
+| `defaultStageIcon` | `"minecraft:book"` | The default item ID used as the icon in unlock toast notifications if a stage doesn't specify an `icon`. |
 | `researchTimeInSeconds` | `20` | The default research duration in seconds for stages. This value is used if `research_time` is not specified in a stage's JSON file or is set to `0`. |
+| `showDependencyScreenInPedestal` | `true` | If `true`, the Research Pedestal GUI expands to show the dependency checklist. |
 | `enableRuntimeLogging` | `false` | If `true`, enables comprehensive runtime event logging to a file, tracking stage changes, blocked actions, and inventory issues for debugging. |
 | `useReplacements` | `false` | If `true`, locked items found in chests or mob drops will be replaced by items from `replacementItems` or `replacementTag` instead of being removed. |
 | `replacementItems` | `[]` | A list of item IDs (e.g., `minecraft:stick`) that can be used as replacements for locked loot when `useReplacements` is `true`. |
@@ -36,6 +45,8 @@ This file contains client-side settings that control visual display and feedback
 
 | Setting | Default Value | Description |
 | :--- | :--- | :--- |
+| `showDependenciesOnScroll` | `true` | If `true`, the required dependencies are shown in the tooltip of Research Scrolls. |
+| `hideFulfilledDependencies` | `false` | If `true`, fulfilled dependencies are hidden from the Research Scroll tooltip. |
 | `hideInJei` | `false` | If `true`, locked items are completely hidden from JEI/EMI. If `false`, they are shown with a lock overlay. |
 | `showTooltips` | `true` | If `true`, information tooltips (e.g., required stage name) are displayed on locked items. |
 | `showStageName` | `true` | If `true`, the required stage name is included in tooltips for locked items. |

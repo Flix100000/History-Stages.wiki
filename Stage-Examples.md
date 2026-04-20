@@ -112,6 +112,9 @@ This example combines multiple locking mechanisms into a single, complex stage d
   "dimensions": [
     "minecraft:the_end"
   ],
+  "structures": [
+    "minecraft:end_city"
+  ],
   "entities": {
     "attacklock": [
       "minecraft:enderman"
@@ -119,6 +122,17 @@ This example combines multiple locking mechanisms into a single, complex stage d
     "spawnlock": [
       "minecraft:ender_dragon"
     ]
-  }
+  },
+  "dependencies": [
+    {
+      "type": "xp_level",
+      "level": 30
+    },
+    {
+      "type": "entity_kills",
+      "entity": "minecraft:enderman",
+      "count": 50
+    }
+  ]
 }
 ```

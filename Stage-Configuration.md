@@ -10,13 +10,16 @@ Below is a comprehensive list of fields available in a stage JSON file, along wi
 | :--- | :--- | :--- | :--- |
 | `display_name` | String | A human-readable name for the stage, displayed in messages, tooltips, and toast notifications. | `"Stone Age"` |
 | `research_time` | Integer | The duration in seconds required for a player to research this stage at a Research Pedestal. If omitted or set to `0`, the global default `researchTimeInSeconds` from `historystages-common.toml` is used. | `120` |
+| `icon` | String | An optional item ID shown as the icon in unlock toast notifications. If omitted, it falls back to the global `defaultStageIcon` config. | `"minecraft:iron_ingot"` |
 | `items` | List of Strings/Objects | A list of item IDs or objects with `id` and `nbt` criteria to be locked. This field supports NBT-specific locking for fine-grained control. | `["minecraft:iron_ingot"]` |
 | `tags` | List of Strings | A list of item tags (e.g., `forge:ores/iron`) that, when locked, will prevent interaction with any item belonging to that tag. | `["forge:ores/iron"]` |
 | `mods` | List of Strings | A list of mod IDs (e.g., `mekanism`) that, when locked, will prevent interaction with all items originating from that specific mod. | `["mekanism"]` |
 | `mod_exceptions` | List of Strings/Objects | A list of specific item IDs or NBT-defined items to be excluded from mod-level locking. This allows for selective unlocking within a globally locked mod. | `["mekanism:configurator"]` |
 | `recipes` | List of Strings | A list of recipe IDs (e.g., `minecraft:iron_pickaxe`) that will be displayed with a "Locked" overlay in JEI/EMI, indicating they cannot be crafted until the stage is unlocked. | `["minecraft:iron_pickaxe"]` |
 | `dimensions` | List of Strings | A list of dimension IDs (e.g., `minecraft:the_nether`) that players will be prevented from entering until the stage is unlocked. | `["minecraft:the_nether"]` |
+| `structures` | List of Strings | A list of structure IDs or tag IDs (`#` prefix) to block access to. | `["minecraft:stronghold", "#minecraft:village"]` |
 | `entities` | Object | An object containing two optional sub-lists: `attacklock` and `spawnlock`, used to control mob interactions. | (see below) |
+| `dependencies` | List of Objects | A list of prerequisite conditions that must be met before this stage can be unlocked. | (see below) |
 
 ## Advanced Locking Features
 
@@ -41,6 +44,10 @@ History Stages provides NBT-based locking, allowing modpack creators to target i
 
 In this example, only enchanted books with Sharpness levels 1-4 would be locked, while other enchanted books remain accessible.
 
+### Structure Control
+
+Modpack creators can prevent players from entering specific structures until the required stage is unlocked. This supports both plain structure IDs (e.g. `minecraft:stronghold`) and structure tags via a `#` prefix (e.g. `#minecraft:village`). Optionally, it deals damage while inside a locked structure and blocks container/spawner interactions.
+
 ### Entity Control
 
 Modpack creators can define how players interact with specific entities through stage locking:
@@ -49,6 +56,16 @@ Modpack creators can define how players interact with specific entities through 
     Example: `"attacklock": ["minecraft:zombie"]`
 *   **`spawnlock`:** This list specifies entity IDs (e.g., `minecraft:skeleton`) that will be prevented from spawning entirely in the world, including spawners and commands. Entities that are `spawnlock`ed are also automatically `attacklock`ed.
     Example: `"spawnlock": ["minecraft:skeleton"]`
+
+### Stage Dependencies
+
+Stages can require prerequisites before they can be unlocked. These dependencies are configured via a visual Dependency Editor in the in-game stage editor and are validated client-server. Multiple dependencies can be grouped; all must be met before the stage can be unlocked.
+
+Each entry has a `type` field and type-specific parameters:
+*   **`xp_level`**: Requires reaching a minimum XP level. Parameters: `level` (integer).
+*   **`entity_kills`**: Requires killing a number of specific entities. Parameters: `entity` (entity ID), `count` (integer).
+*   **`statistic`**: Requires reaching a value in a Minecraft statistic. Parameters: `stat` (statistic ID), `value` (integer).
+*   **`individual_stage`**: Requires another individual stage to be unlocked for this player. Parameters: `stage` (stage ID).
 
 ### Ignored Files
 
