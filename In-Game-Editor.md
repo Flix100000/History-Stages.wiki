@@ -4,29 +4,28 @@ History Stages features a comprehensive in-game suite for modpack creators, stre
 
 ## Key Capabilities
 
-The in-game editor provides a powerful set of tools for stage management:
+The in-game editor provides a powerful set of tools for stage management, allowing modpack creators to configure their progression systems without ever leaving the game or manually editing JSON files:
 
-*   **Stage Management:** Create new stages, edit existing ones, duplicate stages for quick iteration, and delete stages directly within Minecraft.
-*   **Searchable Registries:** Efficiently find and select items, recipes, entities, dimensions, and structures using built-in search bars and filterable lists. This includes both registry browsing and direct player inventory selection.
-*   **Dependency Editor:** A visual editor for configuring stage prerequisites (Entity Kills, XP Levels, Statistics, Individual Stages) and grouping them.
-*   **NBT Editor:** A dedicated visual editor for defining complex NBT (Named Binary Tag) criteria for item locking. This feature includes autocompletion and validation warnings.
-*   **Validation & Overlap Warnings:** The editor identifies and warns about potential overlaps between global and individual stages, contributing to logical consistency in modpack progression. Dual-phase entries are marked with `[Dual]`.
-*   **Config Editor:** Access and modify all mod settings (from `historystages-common.toml` and `historystages-client.toml`) directly within the game. Settings are organized by categories and include a reset-to-defaults option.
+*   **Stage Management:** Create new stages from scratch, edit existing configurations, duplicate stages for rapid iteration, and delete stages directly within the Minecraft client.
+*   **Searchable Registries:** Efficiently find and select items, recipes, entities, dimensions, and structures. The editor features built-in search bars and filterable lists, supporting both full registry browsing and direct selection from the player's inventory.
+*   **Dependency Editor:** A dedicated visual interface for configuring stage prerequisites. Modpack creators can easily set up requirements such as Entity Kills, XP Levels, Statistics, or other Individual Stages, and organize them into logical groups.
+*   **NBT Editor:** A specialized visual editor designed for defining complex NBT (Named Binary Tag) criteria for item locking. It simplifies the process by providing autocompletion and real-time validation warnings to prevent errors.
+*   **Validation & Overlap Warnings:** The editor actively identifies and warns about potential overlaps between global and individual stages, ensuring logical consistency in modpack progression. Entries that trigger the dual-phase lock system are clearly marked with a `[Dual]` badge.
+*   **Config Editor:** Access and modify all mod settings (from both `historystages-common.toml` and `historystages-client.toml`) directly within the game. Settings are intuitively organized by categories and include a convenient reset-to-defaults option.
 
 ## Accessing the Editor
 
-1.  Access to the editor requires **Permission Level 2 (OP)** on the server or in single-player.
-2.  The editor is opened via a dedicated button in the **Pause Menu**.
+1.  Access to the editor requires **Permission Level 2 (OP)** on the server or in single-player mode.
+2.  The editor can be opened via a dedicated button located in the **Pause Menu**.
 
-### Version 4.x.x Enhancements
+## Interface Enhancements
 
-Version 4.x.x introduced several key improvements to the editor:
+The editor interface has been continuously refined to improve usability:
 
-*   **Searchable Filter Bar:** Facilitates quick location of specific stages by name or ID.
-*   **NBT Editor:** Enhanced visual NBT editor for item locking.
-*   **Dedicated Exceptions Tab:** For managing mod-level item exclusions.
-*   **Scrollable Tab Bar:** Improves navigation within the editor interface.
-*   **Per-Stage Granular Toggles:** Allows fine-tuning of block breaking, item usage, and notification settings for individual stages.
+*   **Searchable Filter Bar:** Facilitates quick location of specific stages by their display name or internal ID.
+*   **Dedicated Exceptions Tab:** Provides a clear space for managing mod-level item exclusions.
+*   **Scrollable Tab Bar:** Ensures smooth navigation between different configuration sections, even when many tabs are active.
+*   **Per-Stage Granular Toggles:** Allows fine-tuning of specific behaviors like block breaking, item usage, and notification settings on a per-stage basis.
 
 ## Multiplayer Synchronization
 

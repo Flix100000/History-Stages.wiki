@@ -44,10 +44,6 @@ History Stages provides NBT-based locking, allowing modpack creators to target i
 
 In this example, only enchanted books with Sharpness levels 1-4 would be locked, while other enchanted books remain accessible.
 
-### Structure Control
-
-Modpack creators can prevent players from entering specific structures until the required stage is unlocked. This supports both plain structure IDs (e.g. `minecraft:stronghold`) and structure tags via a `#` prefix (e.g. `#minecraft:village`). Optionally, it deals damage while inside a locked structure and blocks container/spawner interactions.
-
 ### Entity Control
 
 Modpack creators can define how players interact with specific entities through stage locking:

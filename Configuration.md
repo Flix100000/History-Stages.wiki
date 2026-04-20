@@ -47,7 +47,6 @@ This file contains client-side settings that control visual display and feedback
 | :--- | :--- | :--- |
 | `showDependenciesOnScroll` | `true` | If `true`, the required dependencies are shown in the tooltip of Research Scrolls. |
 | `hideFulfilledDependencies` | `false` | If `true`, fulfilled dependencies are hidden from the Research Scroll tooltip. |
-| `hideInJei` | `false` | If `true`, locked items are completely hidden from JEI/EMI. If `false`, they are shown with a lock overlay. |
 | `showTooltips` | `true` | If `true`, information tooltips (e.g., required stage name) are displayed on locked items. |
 | `showStageName` | `true` | If `true`, the required stage name is included in tooltips for locked items. |
 | `showAllUntilComplete` | `false` | If `true`, all required stages for an item are shown in tooltips until the item is unlocked. |
