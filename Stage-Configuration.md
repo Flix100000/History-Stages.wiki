@@ -44,6 +44,38 @@ History Stages provides NBT-based locking, allowing modpack creators to target i
 
 In this example, only enchanted books with Sharpness levels 1-4 would be locked, while other enchanted books remain accessible.
 
+### Per-Entry Action Locking (`unlock_actions`)
+
+By default, every entry in `items`, `tags`, and `mods` blocks all interactions with the matching content. The optional `unlock_actions` field allows modpack creators to instead restrict only specific interactions per entry, leaving the others available even while the stage is locked.
+
+The recognised action names are:
+
+`equip`, `attack`, `place`, `break`, `pickup`, `use`, `loot`, `recipe`, `gui`, `icon`
+
+The field lists the actions that are **not** locked — every other action remains blocked. A plain string entry (or an object without `unlock_actions`) keeps the default behaviour of locking every action.
+
+```json
+{
+  "items": [
+    "minecraft:diamond_pickaxe",
+    {
+      "id": "minecraft:diamond_sword",
+      "unlock_actions": ["pickup", "equip"]
+    }
+  ],
+  "tags": [
+    {
+      "id": "forge:ingots/iron",
+      "unlock_actions": ["pickup"]
+    }
+  ]
+}
+```
+
+In this example, the diamond pickaxe stays fully locked, while the diamond sword can still be picked up and equipped — only attacking, crafting, and other actions remain blocked. Iron ingots from the tag can be picked up but cannot be used, equipped, or crafted with.
+
+> **Note:** The legacy `lock_actions` field (which listed the locked actions directly) is still read for backwards compatibility, but new entries are always written using `unlock_actions`.
+
 ### Entity Control
 
 Modpack creators can define how players interact with specific entities through stage locking:

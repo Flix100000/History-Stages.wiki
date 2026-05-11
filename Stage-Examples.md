@@ -91,6 +91,30 @@ This example demonstrates how to lock items based on specific NBT data, such as 
 }
 ```
 
+## Per-Entry Action Locking
+
+This example demonstrates how `unlock_actions` can restrict only specific interactions per entry, leaving the others available even while the stage is locked. Here, players can pick up and equip iron swords but cannot attack with them, while iron pickaxes are completely locked.
+
+```json
+{
+  "display_name": "Combat Training",
+  "research_time": 90,
+  "items": [
+    "minecraft:iron_pickaxe",
+    {
+      "id": "minecraft:iron_sword",
+      "unlock_actions": ["pickup", "equip"]
+    }
+  ],
+  "tags": [
+    {
+      "id": "forge:ingots/iron",
+      "unlock_actions": ["pickup"]
+    }
+  ]
+}
+```
+
 ## Comprehensive Stage Example
 
 This example combines multiple locking mechanisms into a single, complex stage definition.
