@@ -39,6 +39,19 @@ This file contains server-side settings that govern core game logic and global b
 | `replacementItems` | `[]` | A list of item IDs (e.g., `minecraft:stick`) that can be used as replacements for locked loot when `useReplacements` is `true`. |
 | `replacementTag` | `""` | An item tag (e.g., `forge:dusts/stone`) that can be used as a fallback for loot replacement if `replacementItems` is empty or exhausted. |
 
+### Lock Messages (`[lock_messages]`)
+
+The `lock_messages` subsection of `historystages-common.toml` lets modpack creators override the actionbar/chat messages shown when players interact with locked content. All entries default to an empty string, which falls back to the built-in translation key — so existing localisations (en_us, de_de) are preserved unless overridden. Override strings support `&`-style color codes (`&c`, `&a`, …) and the same `{stage}` / `{player}` / `{structure}` placeholders as the other message settings where applicable.
+
+| Setting | Lang Key Fallback | Description |
+| :--- | :--- | :--- |
+| `itemLocked` | `message.historystages.item_locked` | Shown when interacting with a locked item. |
+| `blockLocked` | `message.historystages.block_locked` | Shown when interacting with a locked block. |
+| `entityItemLocked` | `message.historystages.entity_item_locked` | Shown when interacting with armor stands or item frames holding locked items. |
+| `enchantmentLocked` | `message.historystages.enchantment_locked` | Shown when applying a locked enchantment via an anvil or enchanting table. |
+| `dimensionUnknown` | `message.historystages.dimension_unknown` | Shown when entering a locked dimension. |
+| `mobUnknown` | `message.historystages.mob_unknown` | Shown when attacking a locked mob. |
+
 ## Client Config (`historystages-client.toml`)
 
 This file contains client-side settings that control visual display and feedback for individual players. These settings can be adjusted by each player.

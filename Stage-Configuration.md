@@ -85,6 +85,20 @@ Modpack creators can define how players interact with specific entities through 
 *   **`spawnlock`:** This list specifies entity IDs (e.g., `minecraft:skeleton`) that will be prevented from spawning entirely in the world, including spawners and commands. Entities that are `spawnlock`ed are also automatically `attacklock`ed.
     Example: `"spawnlock": ["minecraft:skeleton"]`
 
+    Each spawnlock entry can also be an object with an `unlock_sources` field, allowing modpack creators to selectively block only certain spawn sources for that entity while leaving the others available. The recognised sources are: `natural`, `spawner`, `structure`, `breeding`, `summon`, `spawn_egg`. Sources listed in `unlock_sources` are **not** blocked; everything else is. A plain string entry (or an object without `unlock_sources`) keeps the default behaviour of blocking every source.
+
+    ```json
+    "spawnlock": [
+      "minecraft:zombie",
+      {
+        "id": "minecraft:skeleton",
+        "unlock_sources": ["spawner", "spawn_egg"]
+      }
+    ]
+    ```
+
+    In this example, zombies cannot spawn at all, while skeletons are blocked from natural, structure, breeding, and summon spawns but can still be produced by spawners and spawn eggs.
+
 ### Stage Dependencies
 
 To create a structured progression path, stages can be configured with prerequisites that must be fulfilled before they can be unlocked. These dependencies are managed through the visual Dependency Editor within the in-game stage editor, ensuring seamless client-server validation.

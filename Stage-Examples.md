@@ -115,6 +115,26 @@ This example demonstrates how `unlock_actions` can restrict only specific intera
 }
 ```
 
+## Per-Source Spawn Locking
+
+This example demonstrates how `spawnlock` entries can restrict only specific spawn sources per entity. Wither skeletons cannot spawn naturally or from structures (so Nether fortresses produce none), but spawners and spawn eggs still work — useful for letting modpack creators distribute the mob through curated encounters while the stage remains locked.
+
+```json
+{
+  "display_name": "Nether Hunting",
+  "research_time": 150,
+  "entities": {
+    "spawnlock": [
+      "minecraft:ghast",
+      {
+        "id": "minecraft:wither_skeleton",
+        "unlock_sources": ["spawner", "spawn_egg"]
+      }
+    ]
+  }
+}
+```
+
 ## Comprehensive Stage Example
 
 This example combines multiple locking mechanisms into a single, complex stage definition.
