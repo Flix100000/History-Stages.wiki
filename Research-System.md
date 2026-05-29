@@ -10,7 +10,6 @@ The Research Pedestal functions as the primary interaction point for stage progr
 *   **Visual Indicators:** While active, the pedestal emits light (light level 13) and displays research progress within its GUI.
 *   **Progress Persistence:** Research progress is stored directly within the scroll item's NBT data. This allows players to interrupt and resume research without loss of progress.
 *   **Dependencies:** When a stage requires prerequisites, the pedestal GUI dynamically expands to reveal a dependency side panel. This panel displays a comprehensive checklist of all required conditions. For deposit-based dependencies, players can directly insert items or experience points into the pedestal to fulfill the requirements incrementally.
-*   **Owner Protection:** Only the scroll owner can interact with their scroll slot in the pedestal.
 
 ## Research Scrolls
 
