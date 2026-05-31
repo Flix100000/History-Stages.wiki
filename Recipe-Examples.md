@@ -69,6 +69,56 @@ ServerEvents.recipes(event => {
 
 ---
 
+## CraftTweaker
+
+Place these files under `scripts/`. CraftTweaker uses ZenScript.
+
+### Research Scroll
+
+```zenscript
+craftingTable.addShaped("historystages_research_scroll_iron_age",
+    <item:historystages:research_scroll>.withTag({StageResearch: "iron_age" as string}),
+    [
+        [<item:minecraft:paper>, <item:minecraft:paper>, <item:minecraft:paper>],
+        [<item:minecraft:paper>, <item:minecraft:book>,  <item:minecraft:paper>],
+        [<item:minecraft:paper>, <item:minecraft:paper>, <item:minecraft:paper>]
+    ]
+);
+```
+
+> **MC 1.20.5+ / 1.21:** Replace `.withTag({...})` with the component-based form:
+> ```zenscript
+> <item:historystages:research_scroll>.withJsonComponents({
+>     "minecraft:custom_data": {StageResearch: "iron_age"} as IData
+> })
+> ```
+
+Replace `iron_age` with your stage ID — works for global and individual stages.
+
+### Creative Scroll
+
+```zenscript
+craftingTable.addShapeless("historystages_creative_scroll",
+    <item:historystages:creative_scroll>,
+    [<item:minecraft:nether_star>, <item:minecraft:writable_book>, <item:minecraft:paper>]
+);
+```
+
+### Research Pedestal
+
+```zenscript
+craftingTable.addShaped("historystages_research_pedestal",
+    <item:historystages:research_pedestal>,
+    [
+        [<item:minecraft:gold_ingot>,   <item:minecraft:writable_book>, <item:minecraft:gold_ingot>],
+        [<item:minecraft:smooth_stone>, <item:minecraft:lectern>,       <item:minecraft:smooth_stone>],
+        [<item:minecraft:smooth_stone>, <item:minecraft:smooth_stone>,  <item:minecraft:smooth_stone>]
+    ]
+);
+```
+
+---
+
 ## Vanilla Datapack
 
 Place under `data/<your_pack>/recipe/`.
@@ -123,3 +173,4 @@ For Minecraft 1.20.4 and older:
 | Recipe doesn't appear in JEI/EMI | Datapack/KubeJS didn't reload — run `/reload` |
 | Result item has no name / falls back to "Research Scroll" | `StageResearch` field missing or wrong key casing |
 | Old `{StageResearch:"..."}` NBT works on 1.20.4 but not 1.21 | Use the new `minecraft:custom_data` component form |
+| CraftTweaker `.withTag()` doesn't apply on 1.21 | Use `.withJsonComponents({...})` instead |
