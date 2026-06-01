@@ -13,7 +13,7 @@ History Stages integrates with several widely used Minecraft mods, enhancing the
 | **Jade** | This integration provides enhanced in-game tooltips. When players look at blocks, entities, armor stands, or item frames affected by History Stages, Jade displays information about the required stage. |
 | **Lootr** | **Lootr is a required dependency** for History Stages. It ensures the correct handling of locked loot in multiplayer chests, preventing exploits and maintaining progression integrity. |
 | **Curios API** | When Curios is present, History Stages extends its item-locking checks to Curio slots, preventing players from equipping locked items into trinket, ring, belt, or other Curios-managed slots. *Forge / NeoForge only — Curios does not exist for Fabric.* |
-| **Accessories** | When the [Accessories](https://www.curseforge.com/minecraft/mc-mods/accessories) mod is present, History Stages registers a `CanEquipCallback` analogous to the Curios integration. Locked items are refused at equip time in accessory slots, with the same actionbar feedback used elsewhere. Vanilla armor slots rendered through Accessories' wrapping container UI are also covered. |
+| **Accessories** | When the Accessories mod is present, History Stages registers a `CanEquipCallback` analogous to the Curios integration. Locked items are refused at equip time in accessory slots, with the same actionbar feedback used elsewhere. Vanilla armor slots rendered through Accessories' wrapping container UI are also covered. |
 
 ## Developer API (For Mod Developers)
 

@@ -52,7 +52,7 @@ Boosters are configured in `historystages-common.toml` under the `researchBooste
 *   `tier`: minimum pedestal tier the booster works under (1-4).
 *   `mode`: `min` (this tier and higher) or `exact` (only this tier).
 
-Legacy three-column entries (`block_id, speed%, cost%`) are still accepted and treated as `tier=1, mode=min`. Booster recipes registered with JEI/EMI show players which blocks are eligible and what they do.
+Booster recipes registered with JEI/EMI show players which blocks are eligible and what they do.
 
 Example:
 
@@ -64,7 +64,7 @@ researchBoosters = [
 ]
 ```
 
-Only the strongest matching booster is applied; speed wins, with cost as the tie-breaker.
+On Tier I and Tier II pedestals only the single block directly underneath is checked. Tier III and Tier IV pedestals are multi-block structures, so the mod scans **both** positions underneath them (the foot block and the head block) and applies only the strongest matching booster — speed reduction wins, with cost reduction as the tie-breaker, and the foot block wins on a complete tie. Boosters whose `tier` / `mode` does not match the current pedestal tier are ignored entirely.
 
 ## Research Scrolls
 
