@@ -10,6 +10,8 @@ Below is a comprehensive list of fields available in a stage JSON file, along wi
 | :--- | :--- | :--- | :--- |
 | `display_name` | String | A human-readable name for the stage, displayed in messages, tooltips, and toast notifications. | `"Stone Age"` |
 | `research_time` | Integer | The duration in seconds required for a player to research this stage at a Research Pedestal. If omitted or set to `0`, the global default `researchTimeInSeconds` from `historystages-common.toml` is used. | `120` |
+| `min_pedestal_tier` | Integer (1-4) | Minimum [pedestal tier](Research-System#pedestal-tiers) required to research this stage. Defaults to `1` (any tier works). | `3` |
+| `pedestal_tier_mode` | String | `"min"` (this tier and higher) or `"exact"` (only this exact tier). Defaults to `"min"`. | `"exact"` |
 | `icon` | String | An optional item ID shown as the icon in unlock toast notifications. If omitted, it falls back to the global `defaultStageIcon` config. | `"minecraft:iron_ingot"` |
 | `items` | List of Strings/Objects | A list of item IDs or objects with `id` and `nbt` criteria to be locked. This field supports NBT-specific locking for fine-grained control. | `["minecraft:iron_ingot"]` |
 | `tags` | List of Strings | A list of item tags (e.g., `forge:ores/iron`) that, when locked, will prevent interaction with any item belonging to that tag. | `["forge:ores/iron"]` |
@@ -43,6 +45,23 @@ History Stages provides NBT-based locking, allowing modpack creators to target i
 ```
 
 In this example, only enchanted books with Sharpness levels 1-4 would be locked, while other enchanted books remain accessible.
+
+On Minecraft 1.21+, the matcher additionally supports arbitrary [data components](https://minecraft.wiki/w/Data_component_format) via a top-level `components` object alongside the legacy NBT fields. This lets stages target items that store their state in data components rather than custom NBT (e.g. dyed leather armor, jukebox playable, food, custom mod components):
+
+```json
+{
+  "items": [
+    {
+      "id": "minecraft:leather_chestplate",
+      "nbt": {
+        "components": {
+          "minecraft:dyed_color": { "rgb": 16711680 }
+        }
+      }
+    }
+  ]
+}
+```
 
 ### Per-Entry Action Locking (`unlock_actions`)
 

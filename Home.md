@@ -21,11 +21,11 @@ History Stages offers a flexible progression system built around three core mode
 History Stages allows for the restriction of various game elements until specific stages are unlocked:
 
 *   **Items & Blocks:** Prevent usage, equipping, or interaction.
-*   **Recipes:** Display a "Locked" overlay in recipe viewers (JEI/EMI) instead of hiding them.
+*   **Recipes:** Display a "Locked" overlay in recipe viewers (JEI/EMI) instead of hiding them. Locked items and recipes can optionally be hidden from JEI entirely via `hideLockedItemsInJei` / `hideLockedRecipesInJei`.
 *   **Tags & Mods:** Lock entire item tags or all items from specific mod IDs.
 *   **NBT Data:** Lock items based on specific NBT criteria (e.g., specific enchantments).
 *   **Dimensions:** Restrict access to specific dimensions.
-*   **Structures:** Prevent players from entering specific structures until the required stage is unlocked. Supports plain structure IDs (e.g. `minecraft:stronghold`) and structure tags via a `#` prefix (e.g. `#minecraft:village`). Optionally deals damage while inside a locked structure and blocks container/spawner interactions.
+*   **Structures:** Prevent players from entering specific structures until the required stage is unlocked. Supports plain structure IDs (e.g. `minecraft:stronghold`) and structure tags via a `#` prefix (e.g. `#minecraft:village`). The mod builds a tight, piece-aware lock zone around each structure with a red force-field overlay, cancels right-clicks, left-clicks, and projectile impacts inside the zone, and can optionally deal periodic damage.
 *   **Entities:** Prevent players from attacking specific mobs (`attacklock`) or prevent mobs from spawning entirely (`spawnlock`).
 *   **Loot:** Remove or replace locked items in chest loot and mob drops.
 *   **Block Interactions:** Prevent opening GUIs of locked blocks (e.g., chests, furnaces) and significantly reduce mining speed.

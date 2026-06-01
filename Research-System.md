@@ -11,6 +11,61 @@ The Research Pedestal functions as the primary interaction point for stage progr
 *   **Progress Persistence:** Research progress is stored directly within the scroll item's NBT data. This allows players to interrupt and resume research without loss of progress.
 *   **Dependencies:** When a stage requires prerequisites, the pedestal GUI dynamically expands to reveal a dependency side panel. This panel displays a comprehensive checklist of all required conditions. For deposit-based dependencies, players can directly insert items or experience points into the pedestal to fulfill the requirements incrementally.
 
+## Pedestal Tiers
+
+The Research Pedestal is available in four tiers, allowing modpack creators to gate higher-level research behind more elaborate setups:
+
+| Tier | Block | Notes |
+| :--- | :--- | :--- |
+| **Tier I** | `historystages:research_pedestal` | The basic single-block pedestal. |
+| **Tier II** | `historystages:research_pedestal_tier2` | Enhanced single-block variant. |
+| **Tier III** | `historystages:multiblock_research_pedestal_tier3` | Multi-block structure centered on the pedestal block. |
+| **Tier IV** | `historystages:multiblock_research_pedestal_tier4` | Larger multi-block structure for end-game research. |
+
+Each tier is its own block; placing a higher-tier pedestal does not require dismantling the previous one. The active pedestal's tier is used for both stage gating and booster matching (see below).
+
+### Stage Tier Gating
+
+A stage can be restricted to research at pedestals of a certain tier via two optional fields in its JSON file:
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `min_pedestal_tier` | Integer (1-4) | Minimum pedestal tier required to research this stage. Default `1` (works on every tier). |
+| `pedestal_tier_mode` | String | Either `"min"` (this tier and higher) or `"exact"` (only this exact tier). Default `"min"`. |
+
+If a scroll is placed in a pedestal that does not match the stage's tier requirement, the pedestal GUI displays a tier-mismatch warning and the research will not start.
+
+## Research Boosters
+
+Booster blocks placed directly **underneath** an active Research Pedestal modify the research running on top:
+
+*   **Speed reduction** shortens the research time (capped at 90%, i.e. research runs up to 10x faster).
+*   **Cost reduction** reduces the count of any item-deposit dependencies. The reduction is locked into the scroll on the first deposit, so it cannot be exploited by swapping boosters mid-research.
+
+Boosters are configured in `historystages-common.toml` under the `researchBoosters` list. Each entry is a comma-separated string:
+
+```
+"block_id, speed_percent, cost_percent, tier, mode"
+```
+
+*   `speed_percent` / `cost_percent`: 0-90.
+*   `tier`: minimum pedestal tier the booster works under (1-4).
+*   `mode`: `min` (this tier and higher) or `exact` (only this tier).
+
+Legacy three-column entries (`block_id, speed%, cost%`) are still accepted and treated as `tier=1, mode=min`. Booster recipes registered with JEI/EMI show players which blocks are eligible and what they do.
+
+Example:
+
+```
+researchBoosters = [
+    "minecraft:redstone_block, 25, 0, 1, min",
+    "minecraft:diamond_block, 50, 25, 2, min",
+    "minecraft:beacon, 75, 50, 4, exact"
+]
+```
+
+Only the strongest matching booster is applied; speed wins, with cost as the tie-breaker.
+
 ## Research Scrolls
 
 Research Scrolls are key items for unlocking stages. Different types of scrolls facilitate various progression designs:

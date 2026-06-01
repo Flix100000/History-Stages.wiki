@@ -13,13 +13,18 @@ This file contains server-side settings that govern core game logic and global b
 | `lockMobLoot` | `true` | If `true`, locked items are removed from mob drops. |
 | `lockBlockBreaking` | `true` | If `true`, locked blocks become significantly harder to break and will not drop items. |
 | `lockedBlockBreakSpeedMultiplier` | `0.05` | A multiplier for the break speed of locked blocks. A value of `0.05` results in blocks breaking 20 times slower. |
-| `structureCheckInterval` | `20` | Interval in ticks for checking if a player is inside a locked structure. |
-| `structureMessageEnabled` | `true` | If `true`, sends a message when a player enters a locked structure. |
-| `structureLockMessageFormat` | `"&cYou need {stage} to enter {structure}"` | Customizes the format of the structure lock message. Supports `{stage}` and `{structure}` placeholders. |
-| `structureLockInChat` | `false` | If `true`, structure lock messages are sent to chat instead of the actionbar. |
-| `structureDamageEnabled` | `false` | If `true`, players take damage while inside a locked structure. |
-| `structureDamageAmount` | `1.0` | Amount of damage dealt per interval when inside a locked structure. |
-| `structureDamageInterval` | `40` | Interval in ticks between damage ticks when inside a locked structure. |
+| `structure_lock.checkInterval` | `10` | Interval in ticks for checking if a player is inside a locked structure. |
+| `structure_lock.messageEnabled` | `true` | If `true`, sends a message when a player enters a locked structure. |
+| `structure_lock.messageFormat` | `"&cYou cannot enter &e{structure}&c yet!"` | Customizes the format of the structure lock message. Supports `{stage}` and `{structure}` placeholders. |
+| `structure_lock.showInChat` | `false` | If `true`, structure lock messages are sent to chat in addition to the actionbar. |
+| `structure_lock.damageEnabled` | `false` | If `true`, players take damage while inside a locked structure. |
+| `structure_lock.damageAmount` | `1.0` | Amount of damage dealt per damage tick when inside a locked structure. |
+| `structure_lock.damageInterval` | `20` | Interval in ticks between damage ticks when inside a locked structure. |
+| `structure_lock.blockRightClick` | `true` | Cancel all right-click interactions (blocks, items, entities) while inside a locked structure. |
+| `structure_lock.blockLeftClick` | `true` | Cancel all left-click interactions (attacking entities, breaking blocks) while inside a locked structure. |
+| `structure_lock.blockProjectiles` | `true` | Cancel projectiles (arrows, snowballs, ender pearls, etc.) the moment they would impact something inside a locked structure. |
+| `structure_lock.lockPadding` | `0` | **Advanced.** Extra blocks added around each structure piece when building the lock zone, on top of a fixed 2-block safety buffer. Range 0-16. |
+| `structure_lock.clusterDistance` | `6` | **Advanced.** How far apart (in blocks) two pieces of the same structure can be while still being joined into one connected lock zone. Higher = larger, more filled-in zones; lower = more precise, more gaps. Range 0-32. |
 | `lockItemUsage` | `true` | If `true`, players are prevented from using (eating, equipping, attacking with) locked items. |
 | `lockEntityItems` | `true` | If `true`, prevents interaction with or breaking of armor stands and item frames containing locked items. |
 | `lockBlockGUI` | `true` | If `true`, prevents players from opening GUIs (e.g., chests, furnaces, crafting tables) of locked blocks. |
@@ -34,6 +39,10 @@ This file contains server-side settings that govern core game logic and global b
 | `defaultStageIcon` | `"minecraft:book"` | The default item ID used as the icon in unlock toast notifications if a stage doesn't specify an `icon`. |
 | `researchTimeInSeconds` | `20` | The default research duration in seconds for stages. This value is used if `research_time` is not specified in a stage's JSON file or is set to `0`. |
 | `showDependencyScreenInPedestal` | `true` | If `true`, the Research Pedestal GUI expands to show the dependency checklist. |
+| `researchBoosters` | `[]` | List of booster-block definitions placed under a pedestal to accelerate or discount research. Format per entry: `"block_id, speed%, cost%, tier, mode"` (see [Research System](Research-System#research-boosters)). |
+| `hideLockedItemsInJei` | `false` | If `true`, locked items are removed from the JEI ingredient panel entirely instead of being marked with a lock overlay. |
+| `hideLockedRecipesInJei` | `false` | If `true`, recipes whose output is a locked item are hidden from JEI entirely instead of receiving the "Locked" overlay. |
+| `lockedItemMultiStagePolicy` | `STRICT` | How items assigned to multiple stages behave. `STRICT` = locked while ANY assigned stage is still locked. `LENIENT` = unlocked as soon as ANY assigned stage is unlocked. |
 | `enableRuntimeLogging` | `false` | If `true`, enables comprehensive runtime event logging to a file, tracking stage changes, blocked actions, and inventory issues for debugging. |
 | `useReplacements` | `false` | If `true`, locked items found in chests or mob drops will be replaced by items from `replacementItems` or `replacementTag` instead of being removed. |
 | `replacementItems` | `[]` | A list of item IDs (e.g., `minecraft:stick`) that can be used as replacements for locked loot when `useReplacements` is `true`. |
@@ -69,6 +78,8 @@ This file contains client-side settings that control visual display and feedback
 | `jadeShowAllUntilComplete` | `false` | If `true`, all required stages are shown in Jade tooltips until the item is unlocked. |
 | `dimensionLockFeedback` | `"ACTIONBAR"` | Controls feedback for dimension locking (`"ACTIONBAR"`, `"CHAT"`, or `"NONE"`). |
 | `mobLockFeedback` | `"ACTIONBAR"` | Controls feedback for mob locking (`"ACTIONBAR"`, `"CHAT"`, or `"NONE"`). |
+| `structureLockOverlayEnabled` | `true` | If `true`, displays the red force-field border overlay around locked structures while the player stands inside the lock zone. |
+| `structureLockOverlayOpacity` | `0.30` | Opacity of the structure lock force-field overlay. Range 0.0 (invisible) to 1.0 (fully opaque). |
 
 ## Debugging and Logging
 
