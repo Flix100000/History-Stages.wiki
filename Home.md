@@ -6,15 +6,14 @@
 
 ## Core Mechanics
 
-History Stages offers a flexible progression system built around three core models, which can be seamlessly combined within the same modpack:
+History Stages has two progression models that can be combined freely:
 
-*   **Global Stages:** These stages act as server-wide "Eras". Progression is shared among all players. Once a global stage is unlocked, its associated content becomes instantly accessible to everyone on the server.
-*   **Individual Stages:** These stages provide personalized progression paths. Unlocks are tracked per player using their unique UUID, meaning each player must research and unlock these stages independently.
-*   **Dual-Phase Stages:** This hybrid model automatically activates when an item, tag, or mod is assigned to both a global and an individual stage. It creates a two-step unlocking process:
-    *   **Phase 1 (Global Lock):** The content remains locked for everyone until the associated global stage is unlocked server-wide.
-    *   **Phase 2 (Individual Lock):** Even after the global stage is unlocked, the content remains locked for each player until they personally unlock their corresponding individual stage.
-    
-    *Note: Dual-phase entries are clearly marked with a `[Dual]` badge in the in-game editor and feature a distinct lock icon in player inventories.*
+*   **Global Stages:** Server-wide "Eras". One unlock applies to every player. This is the only mode that can lock **Recipes** and **Mob Spawns**.
+*   **Individual Stages:** Per-player, tracked by UUID. Each player has to unlock their own. Good for personal skill paths.
+
+If a piece of content is listed in both types of stage at once, History Stages turns on a **Dual-Phase Lock** for it automatically (two-step unlock).
+
+→ Full comparison, lock-type matrix, and pitfalls: **[Global vs Individual Stages](Global-vs-Individual-Stages)**.
 
 ## Content Locking Capabilities
 

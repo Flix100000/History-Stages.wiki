@@ -3,6 +3,7 @@
 ## General
 *   [Home](Home)
 *   [Getting Started](Getting-Started)
+*   [Global vs Individual Stages](Global-vs-Individual-Stages)
 
 ## For Modpack Developers
 *   [Stage Configuration](Stage-Configuration)
