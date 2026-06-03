@@ -74,7 +74,33 @@ This is why player A can be wandering through the End while player B is still sc
 
 ### Stage dependencies
 
-Both stage types support the standard dependency types (entity kills, XP, statistics, items in inventory, and so on), and both can use the `individual_stage` dependency type. A global stage can therefore wait on one specific player having an individual stage unlocked before it goes live server-wide.
+A stage can require a list of conditions before it can be researched. The in-game editor shows a different set of dependency types depending on the stage type.
+
+**Global stages** can only depend on three things:
+
+- Items deposited at the pedestal
+- Other global stages being unlocked
+- An individual stage being unlocked (collective check, see below)
+
+**Individual stages** support those three plus four per-player conditions:
+
+- Advancements the player has finished
+- XP level, with an option to consume the levels at deposit time
+- Entity kill counts
+- Custom stats
+
+The split exists because per-player conditions need a clearly defined "researcher". An individual scroll has a fixed owner from the moment research starts, so the check always knows which player to look at. A global scroll has no owner, so there is no single player to check those conditions against.
+
+If you edit JSON files by hand, the runtime checker will still evaluate per-player conditions on a global stage. It just falls back on whoever last opened the pedestal menu, which is exactly why the editor leaves them out.
+
+**The `individual_stages` dependency is collective**
+
+It does not target a specific player. The `mode` field picks the scope:
+
+- `all_online`: every currently online player must have the individual stage unlocked.
+- `all_ever`: every player the server has ever tracked must have it.
+
+It is the only dependency type that gates progression on the whole player base instead of a single researcher. Useful for "no one moves on until everyone is ready" style mechanics.
 
 ## Dual-Phase: when both lists target the same content
 
