@@ -82,12 +82,13 @@ A stage can require a list of conditions before it can be researched. The in-gam
 - Other global stages being unlocked
 - An individual stage being unlocked (collective check, see below)
 
-**Individual stages** support those three plus four per-player conditions:
+**Individual stages** support those three plus five per-player conditions:
 
 - Advancements the player has finished
 - XP level, with an option to consume the levels at deposit time
 - Entity kill counts
 - Custom stats
+- Scoreboard objective values (compared against the player's own score or a named score holder)
 
 The split exists because per-player conditions need a clearly defined "researcher". An individual scroll has a fixed owner from the moment research starts, so the check always knows which player to look at. A global scroll has no owner, so there is no single player to check those conditions against.
 
