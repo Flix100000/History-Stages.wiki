@@ -7,6 +7,7 @@
 
 ## For Modpack Developers
 *   [Stage Configuration](Stage-Configuration)
+*   [Stage Modes](Stage-Modes)
 *   [Stage Examples](Stage-Examples)
 *   [Recipe Examples](Recipe-Examples)
 *   [In-Game Editor](In-Game-Editor)
