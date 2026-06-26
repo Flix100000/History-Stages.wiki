@@ -66,6 +66,20 @@ researchBoosters = [
 
 On Tier I and Tier II pedestals only the single block directly underneath is checked. Tier III and Tier IV pedestals are multi-block structures, so the mod scans **both** positions underneath them (the foot block and the head block) and applies only the strongest matching booster — speed reduction wins, with cost reduction as the tie-breaker, and the foot block wins on a complete tie. Boosters whose `tier` / `mode` does not match the current pedestal tier are ignored entirely.
 
+## Redstone / Comparator Output
+
+The Research Pedestal supports comparator output, allowing redstone circuits to react to research progress.
+
+| Signal | Condition |
+| :--- | :--- |
+| `0` | No scroll inserted, or research has not started yet |
+| `1–14` | Research in progress — scales linearly with progress |
+| `15` | Research complete |
+
+The signal jumps to `1` as soon as a scroll is inserted and research begins, then rises continuously until it reaches `15` on completion. This lets a comparator drive proportional redstone — for example to fill a display, trigger a sound, or gate a door that only opens when research finishes.
+
+On multi-block pedestals (Tier III / IV) both the foot block and the head block emit the same signal.
+
 ## Research Scrolls
 
 Research Scrolls are key items for unlocking stages. Different types of scrolls facilitate various progression designs:
