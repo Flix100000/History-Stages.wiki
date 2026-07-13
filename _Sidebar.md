@@ -17,3 +17,6 @@
 
 ## For Mod Developers
 *   [Integrations & API](Integrations-and-API)
+
+## Community
+*   [Discord](https://discord.gg/BeZzxyZ9c4)

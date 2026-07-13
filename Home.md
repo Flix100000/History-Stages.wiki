@@ -36,6 +36,10 @@ Modpack creators can define stages and manage configurations through two methods
 1.  **In-Game Editor:** A graphical interface accessible via the pause menu (requires OP permissions) for creating and modifying stages without editing files directly.
 2.  **JSON Configuration:** Manual editing of `.json` files located in the `config/historystages/global/` and `config/historystages/individual/` directories.
 
+## Community & Support
+
+Questions, support, or feedback? Join our [Discord server](https://discord.gg/BeZzxyZ9c4).
+
 ## License & Authors
 
 *   **License:** GNU General Public License version 3 (GPLv3)
