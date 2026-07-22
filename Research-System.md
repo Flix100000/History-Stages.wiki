@@ -97,6 +97,12 @@ History Stages does not provide default crafting recipes for the Research Pedest
 *   **FTB Quests:** Scrolls can be distributed as rewards for completing questlines.
 *   **Loot Tables:** Scrolls can be added as drops from mobs or as treasure in structures.
 *   **Custom Recipes:** Scripting mods such as [KubeJS](https://www.curseforge.com/minecraft/mc-mods/kubejs) or [CraftTweaker](https://www.curseforge.com/minecraft/mc-mods/crafttweaker), or datapacks, can be used to create custom crafting recipes. See the [Recipe Examples](Recipe-Examples) page for copy-paste templates.
-*   **Admin Commands:** For administrative purposes or testing, scrolls can be given to players using the command:
-    `/give @s historystages:research_scroll{StageResearch:"your_stage_id"}`
-    (Replace `"your_stage_id"` with the actual ID of the stage to be linked to the scroll, e.g., `"bronze_age"`).
+*  **Admin Commands:** For administrative purposes or testing, scrolls can be given to players using the command:
+
+  **Pre-1.20.5:**
+  `/give @s historystages:research_scroll{StageResearch:"your_stage_id"}`
+
+  **1.20.5+ / 1.21.x:**
+  `/give @s historystages:research_scroll[minecraft:custom_data={StageResearch:"your_stage_id"}]`
+
+  Replace `"your_stage_id"` with the actual ID of the stage to be linked to the scroll, e.g., `"bronze_age"`.
