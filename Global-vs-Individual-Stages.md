@@ -14,13 +14,19 @@ Not every lock type works in both modes. Pick the wrong stage type and your lock
 | NBT items | yes | yes |
 | Dimensions | yes | yes |
 | Structures | yes | yes |
+| Structure generation caps (`block_generation`) | yes | no |
+| Biomes | yes | yes |
 | Entities, `attacklock` (player cannot attack the mob) | yes | yes |
+| Entities, `interactionlock` (breed/mount/trade/leash/etc.) | yes | yes |
 | Entities, `spawnlock` (mob does not spawn at all) | yes | no |
 | Recipes (lock specific recipe IDs) | yes | no |
 | Loot tables (replace/remove in chests and drops) | yes | yes |
 | Enchantments | yes | yes |
+| `lose_on_death` | no | yes |
 
 `recipes` and `spawnlock` are missing from the Individual column for the same reason. They are world-global mechanics. The recipe lookup runs without a player context, and a mob spawn does not know who it is appearing for. Individual locks need a concrete player ("this player just tried to use this item"), and neither of those two systems gives you one.
+
+`block_generation` is missing from the Individual column for the same class of reason: world generation happens once, permanently, for the whole world — there is no per-player chunk to gate. `lose_on_death` is the mirror case: it only makes sense for individual stages, since there is no single player whose death should relock a stage shared by the whole server.
 
 ## How the player experiences it
 

@@ -1,6 +1,8 @@
 # Configuration (TOML)
 
-History Stages provides extensive configuration options to fine-tune its behavior, accessible via two TOML files located in the `/config` directory. These settings can also be managed through the in-game config editor.
+History Stages provides extensive configuration options to fine-tune its behavior, accessible via TOML files located in the `/config` directory. These settings can also be managed through the in-game config editor.
+
+> **Stage Graph:** The player-facing Stage Graph has its own dedicated `graph.toml` file with ~90 keys (canvas appearance, visibility rules, node styling). It is documented separately on the **[Stage Graph](Stage-Graph)** page and has its own "Graph" tab in the in-game config editor.
 
 ## Common Config (`historystages-common.toml`)
 
@@ -25,6 +27,19 @@ This file contains server-side settings that govern core game logic and global b
 | `structure_lock.blockProjectiles` | `true` | Cancel projectiles (arrows, snowballs, ender pearls, etc.) the moment they would impact something inside a locked structure. |
 | `structure_lock.lockPadding` | `0` | **Advanced.** Extra blocks added around each structure piece when building the lock zone, on top of a fixed 2-block safety buffer. Range 0-16. |
 | `structure_lock.clusterDistance` | `6` | **Advanced.** How far apart (in blocks) two pieces of the same structure can be while still being joined into one connected lock zone. Higher = larger, more filled-in zones; lower = more precise, more gaps. Range 0-32. |
+| `biome_lock.checkInterval` | `10` | Interval in ticks for checking if a player is inside a locked biome. Range 1-200. |
+| `biome_lock.effectsEnabled` | `true` | If `true`, applies potion effects to players standing in a locked biome. |
+| `biome_lock.effects` | `["minecraft:blindness, 30, 0"]` | List of potion effects applied while inside a locked biome. Format per entry: `"effect_id, seconds, amplifier"`. |
+| `biome_lock.clearEffectsOnLeave` | `false` | If `true`, applied effects are cleared as soon as the player leaves the locked biome instead of running their full duration. |
+| `biome_lock.messageEnabled` | `true` | If `true`, sends a periodic message while inside a locked biome. |
+| `biome_lock.messageFormat` | `"&cYou cannot survive in &e{biome}&c yet!"` | Customizes the format of the biome lock message. Supports `{stage}` and `{biome}` placeholders. |
+| `biome_lock.showInChat` | `false` | If `true`, biome lock messages are sent to chat in addition to the actionbar. |
+| `biome_lock.damageEnabled` | `true` | If `true`, players take damage while inside a locked biome. |
+| `biome_lock.damageAmount` | `1.0` | Amount of damage dealt per damage tick when inside a locked biome. Range 0.1-100.0. |
+| `biome_lock.damageInterval` | `20` | Interval in ticks between damage ticks when inside a locked biome. Range 1-600. |
+| `biome_lock.blockRightClick` | `true` | Cancel right-click interactions while inside a locked biome. |
+| `biome_lock.blockLeftClick` | `true` | Cancel left-click interactions (attacking, mining) while inside a locked biome. |
+| `biome_lock.blockProjectiles` | `true` | Cancel projectiles and explosions the moment they would impact something inside a locked biome. |
 | `lockItemUsage` | `true` | If `true`, players are prevented from using (eating, equipping, attacking with) locked items. |
 | `lockEntityItems` | `true` | If `true`, prevents interaction with or breaking of armor stands and item frames containing locked items. |
 | `lockBlockGUI` | `true` | If `true`, prevents players from opening GUIs (e.g., chests, furnaces, crafting tables) of locked blocks. |
@@ -40,6 +55,15 @@ This file contains server-side settings that govern core game logic and global b
 | `researchTimeInSeconds` | `20` | The default research duration in seconds for stages. This value is used if `research_time` is not specified in a stage's JSON file or is set to `0`. |
 | `showDependencyScreenInPedestal` | `true` | If `true`, the Research Pedestal GUI expands to show the dependency checklist. |
 | `researchBoosters` | `[]` | List of booster-block definitions placed under a pedestal to accelerate or discount research. Format per entry: `"block_id, speed%, cost%, tier, mode"` (see [Research System](Research-System#research-boosters)). |
+| `scroll_tooltip.lines` | (built-in defaults) | Ordered, per-section layout of the Research Scroll tooltip. See [Research System](Research-System#configuring-the-scroll-tooltip). |
+| `scroll_tooltip.hideFulfilledDependencies` | `false` | If `true`, dependencies the player already meets are hidden from the scroll tooltip's dependency list. |
+| `open_scroll.chapters` | (built-in defaults) | Ordered, per-chapter layout of the [open scroll document](Research-System#the-open-scroll-document) (`overview`, `items`, `creatures`, `world`). |
+| `open_scroll.lockedDisplay` | `"obscured"` | `"visible"` shows locked entries normally in the open scroll document; `"obscured"` shows them as silhouettes with a redacted name. |
+| `open_scroll.overviewBlocks` | (built-in defaults) | Which blocks (`icon`, `title`, `description`, `counts`) appear on the open scroll document's overview page, and in what order. |
+| `open_scroll.showSearch` | `true` | If `true`, the open scroll document shows a search bar. |
+| `open_scroll.showEntryIds` | `true` | If `true`, entries in the open scroll document show their registry ID alongside the display name. |
+| `open_scroll.entrySort` | `"defined"` | `"defined"` keeps entries in the order they're listed in the stage; `"alphabetical"` sorts them by name. |
+| `open_scroll.inkHeading` / `inkBody` / `inkFaint` | `#3F2D13` / `#4A3416` / `#7A5A2C` | Ink colors used for headings, body text, and faint/secondary text in the open scroll document. |
 | `hideLockedItemsInJei` | `false` | If `true`, locked items are removed from the JEI ingredient panel entirely instead of being marked with a lock overlay. |
 | `hideLockedRecipesInJei` | `false` | If `true`, recipes whose output is a locked item are hidden from JEI entirely instead of receiving the "Locked" overlay. |
 | `lockedItemMultiStagePolicy` | `STRICT` | How items assigned to multiple stages behave. `STRICT` = locked while ANY assigned stage is still locked. `LENIENT` = unlocked as soon as ANY assigned stage is unlocked. |

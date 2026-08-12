@@ -135,6 +135,54 @@ This example demonstrates how `spawnlock` entries can restrict only specific spa
 }
 ```
 
+## Biome and Interaction Locking
+
+This example locks a biome and restricts non-combat interactions with a specific entity, gating both survival and taming until the stage is unlocked.
+
+```json
+{
+  "display_name": "Desert Survival",
+  "research_time": 90,
+  "biomes": {
+    "biomes": ["minecraft:desert", "#minecraft:is_savanna"]
+  },
+  "entities": {
+    "interactionlock": [
+      {
+        "id": "minecraft:camel",
+        "unlock_actions": ["mount"],
+        "lock_items": ["minecraft:saddle"]
+      }
+    ]
+  }
+}
+```
+
+Players cannot survive in deserts or savannas until the stage is unlocked, and camels can be mounted freely but not saddled until then.
+
+## Structure Generation Cap and Lose on Death
+
+This example caps how many villages can generate in the world while the stage is locked, and relocks itself if the (individual) owner dies.
+
+```json
+{
+  "display_name": "Settlers",
+  "research_time": 60,
+  "lose_on_death": true,
+  "structures": {
+    "block_generation": [
+      {
+        "id": "#minecraft:village",
+        "phase": "while_locked",
+        "max": 3
+      }
+    ]
+  }
+}
+```
+
+At most 3 villages generate while the stage is locked; once unlocked, village generation is unrestricted. Because `lose_on_death` is set, this stage relocks (and its items drop) if the player dies — this field only has an effect on individual stages.
+
 ## Comprehensive Stage Example
 
 This example combines multiple locking mechanisms into a single, complex stage definition.

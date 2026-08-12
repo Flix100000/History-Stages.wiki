@@ -12,6 +12,7 @@
 *   [Recipe Examples](Recipe-Examples)
 *   [In-Game Editor](In-Game-Editor)
 *   [Research System](Research-System)
+*   [Stage Graph](Stage-Graph)
 *   [Commands & Permissions](Commands-and-Permissions)
 *   [Configuration (TOML)](Configuration)
 
