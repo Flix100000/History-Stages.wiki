@@ -19,5 +19,15 @@
 ## For Mod Developers
 *   [Integrations & API](Integrations-and-API)
 
+## For Addon Developers
+*   [Addon Development](Addon-Development)
+*   [Lock Categories](Lock-Categories)
+*   [Requirements](Requirements)
+*   [Auto-Triggers](Auto-Triggers)
+*   [Stage Settings](Stage-Settings)
+*   [Config Sections](Config-Sections)
+*   [Editor Toolkit](Editor-Toolkit)
+*   [Stage State & Events](Stage-State-and-Events)
+
 ## Community
 *   [Discord](https://discord.gg/BeZzxyZ9c4)

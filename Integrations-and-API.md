@@ -20,16 +20,36 @@ History Stages integrates with several widely used Minecraft mods, enhancing the
 
 For mod developers seeking to extend or interact with History Stages programmatically, the mod exposes stage-change hooks. The exact entry point depends on the loader you target: Forge / NeoForge fire bus events, Fabric exposes Fabric `Event<>` listeners. Both surfaces emit the same set of changes and can be consumed by other mods, KubeJS, CraftTweaker, or any scripting framework that can register listeners.
 
+> **Since 6.0.0 there is much more than this.** On NeoForge, an addon can register new kinds of gated content, new requirements, new auto-triggers, its own per-stage settings and its own config section — each with a native tab in the in-game editor. The events below remain the right tool for simply *reacting* to a stage change. For everything else, start at **→ [Addon Development](Addon-Development)**.
+
 ### Forge Events
 
-History Stages dispatches the following events:
+**The class moved in 6.0.0.** Use the path that matches the version you target:
 
-*   **`StageEvent.Unlocked`:** This event is fired after a stage is successfully unlocked. It is triggered regardless of the unlock method used (e.g., via admin command, Research Pedestal, or FTB Quests reward). Mod developers can listen for this event to trigger custom actions.
-*   **`StageEvent.Locked`:** This event is fired after a stage is relocked. This typically occurs via admin commands or specific FTB Quests rewards. It allows for custom reactions when progression is reversed.
+| Version | Class |
+| :--- | :--- |
+| **6.0.0+ (NeoForge)** | `net.bananemdnsa.historystages.api.stage.StageEvent` |
+| **5.6.x and Forge 1.20** | `net.bananemdnsa.historystages.events.StageEvent` |
 
-Both `StageEvent.Unlocked` and `StageEvent.Locked` provide methods to retrieve information about the affected stage:
-*   `getStageId()`: Returns the unique string ID of the stage.
-*   `getDisplayName()`: Returns the human-readable display name of the stage.
+Nothing else changed: the same four variants and the same accessors exist on both.
+
+History Stages dispatches four events:
+
+*   **`StageEvent.Unlocked`:** fired after a global stage is unlocked, regardless of how it happened (admin command, Research Pedestal, FTB Quests reward, or another mod's API call).
+*   **`StageEvent.Locked`:** fired after a global stage is relocked.
+*   **`StageEvent.IndividualUnlocked`:** fired after a stage is unlocked for one player.
+*   **`StageEvent.IndividualLocked`:** fired after a stage is relocked for one player.
+
+All four provide:
+*   `getStageId()`: the unique string ID of the stage.
+*   `getDisplayName()`: the human-readable display name of the stage.
+
+The two individual variants additionally provide:
+*   `getPlayerUUID()`: the player the change applies to.
+
+Every way a stage can change posts the matching event — the editor, the Research Pedestal, admin commands, FTB Quests rewards, auto-triggers, and another mod calling the API. The posting itself happens at several call sites rather than one, so a listener should treat the event as the contract and not assume a single code path behind it.
+
+> **Note:** One exception, and it only exists in creative. The Research Pedestal's creative scroll unlocks every stage at once by writing them directly, and fires no events at all. A listener that mirrors stage state will not see it. No player reaches that path in a normal pack.
 
 ### Fabric Events
 
@@ -51,14 +71,27 @@ All four events fire from a single central code path, so listeners run regardles
 
 ### KubeJS Example
 
-An example of how a mod developer can listen for a stage unlock event using KubeJS:
+An example of how a mod developer can listen for a stage unlock event using KubeJS. The event class is named as a string here, so nothing warns you when it is wrong — pick the line that matches your version.
+
+On **6.0.0+ (NeoForge)**:
+
+```javascript
+ForgeEvents.onEvent(
+  'net.bananemdnsa.historystages.api.stage.StageEvent$Unlocked',
+  event => {
+    console.log('History Stages: Stage Unlocked: ' + event.getStageId());
+    // Custom logic can be added here, e.g., trigger other events or send messages.
+  }
+);
+```
+
+On **5.6.x and Forge 1.20**:
 
 ```javascript
 ForgeEvents.onEvent(
   'net.bananemdnsa.historystages.events.StageEvent$Unlocked',
   event => {
     console.log('History Stages: Stage Unlocked: ' + event.getStageId());
-    // Custom logic can be added here, e.g., trigger other events or send messages.
   }
 );
 ```
