@@ -343,7 +343,7 @@ The reason is worth knowing before you write a public class of your own that tou
 
 ## Widgets
 
-Everything under `net.bananemdnsa.historystages.api.editor.widget`. Twelve types, and the built-in screens are made of these same twelve.
+Everything under `net.bananemdnsa.historystages.api.editor.widget`. Fourteen types, and the built-in screens are made of these same fourteen.
 
 | Type | What it is |
 | :--- | :--- |
@@ -359,6 +359,8 @@ Everything under `net.bananemdnsa.historystages.api.editor.widget`. Twelve types
 | `NumberStepper` | A bounded integer as minus, readout, plus. Clamps internally, greys a button out at its end of the range, and the readout doubles as a small digits-only field for wide ranges. |
 | `SearchBar` | The search field plus funnel-icon filter button, owning its text, focus and clipboard handling and an embedded `FilterDropdown`. |
 | `FilterDropdown` | The funnel button and its checkbox popup. Options sharing a non-null `groupId` are mutually exclusive; a null `groupId` makes an independent checkbox. |
+| `ToggleControl` | The editor's on/off switch: both halves side by side, the active one filled, and the fill travels when the value changes. A click sets the half it landed on rather than flipping, so clicking what is already set does nothing. Keep one `ToggleControl.State` per switch and call `update()` once a frame before `draw()`. |
+| `ToggleGeometry` | Where that switch's two halves begin and end. Names no Minecraft type, so a tab can lay a switch out — or work out which half a click meant — without drawing anything. |
 
 ## The hooks a tab may override
 
