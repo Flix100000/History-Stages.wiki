@@ -18,7 +18,9 @@ History Stages integrates with several widely used Minecraft mods, enhancing the
 
 ## Developer API (For Mod Developers)
 
-For mod developers seeking to extend or interact with History Stages programmatically, the mod exposes stage-change hooks. The exact entry point depends on the loader you target: Forge / NeoForge fire bus events, Fabric exposes Fabric `Event<>` listeners. Both surfaces emit the same set of changes and can be consumed by other mods, KubeJS, CraftTweaker, or any scripting framework that can register listeners.
+For mod developers seeking to extend or interact with History Stages programmatically, the mod exposes stage-change hooks. The exact entry point depends on the loader you target: Forge / NeoForge fire bus events, Fabric exposes Fabric `Event<>` listeners. Both surfaces emit the same set of changes and can be consumed by other mods or by any scripting framework that can register listeners.
+
+> **Writing KubeJS or CraftTweaker scripts?** Since 6.0.0 both have a proper integration of their own — named events, stage queries, unlocking from a script — and you do not need the raw bus events on this page. Go to **→ [Scripting (KubeJS & CraftTweaker)](Scripting-with-KubeJS-and-CraftTweaker)**.
 
 > **Since 6.0.0 there is much more than this.** On NeoForge, an addon can register new kinds of gated content, new requirements, new auto-triggers, its own per-stage settings and its own config section — each with a native tab in the in-game editor. The events below remain the right tool for simply *reacting* to a stage change. For everything else, start at **→ [Addon Development](Addon-Development)**.
 
@@ -69,9 +71,11 @@ StageEvents.INDIVIDUAL_LOCKED.register((stageId, displayName, playerUuid) -> { /
 
 All four events fire from a single central code path, so listeners run regardless of how the change was triggered (admin command, Research Pedestal, FTB Quests reward, or another mod's API call).
 
-### KubeJS Example
+### KubeJS Example (before 6.0.0)
 
-An example of how a mod developer can listen for a stage unlock event using KubeJS. The event class is named as a string here, so nothing warns you when it is wrong — pick the line that matches your version.
+**This is the old way.** From 6.0.0 on, use `HistoryStagesEvents.unlocked(event => …)` — see [Scripting (KubeJS & CraftTweaker)](Scripting-with-KubeJS-and-CraftTweaker). It is kept here because packs written this way keep working, and because it is still the only option on 5.6.x and Forge 1.20.
+
+The event class is named as a string, so nothing warns you when it is wrong — pick the line that matches your version.
 
 On **6.0.0+ (NeoForge)**:
 

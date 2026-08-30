@@ -15,6 +15,7 @@
 *   [Stage Graph](Stage-Graph)
 *   [Commands & Permissions](Commands-and-Permissions)
 *   [Configuration (TOML)](Configuration)
+*   [Scripting (KubeJS & CraftTweaker)](Scripting-with-KubeJS-and-CraftTweaker)
 
 ## For Mod Developers
 *   [Integrations & API](Integrations-and-API)
