@@ -4,8 +4,9 @@ History Stages talks to both scripting mods. A script can **read** stage state, 
 **react** when it changes — in JavaScript through KubeJS, in ZenScript through CraftTweaker, with
 the same capabilities on both sides.
 
-A script cannot **define** stages or decide what a stage locks. That stays in the in-game editor.
-[Why](#what-scripts-cannot-do) is at the bottom of this page.
+A script cannot **define** stages or decide what a stage locks — which items, tags, mods, recipes,
+dimensions, structures, biomes and mobs belong to a stage is set in the in-game editor, and only
+there.
 
 Neither mod is required. Install one, both, or neither; History Stages loads its bridge only for
 the one that is present.
@@ -190,24 +191,6 @@ HistoryStages.onIndividualStageLocked(event => { … });
 
 Listeners are dropped and re-registered on every `/reload`, so a reloaded script is subscribed
 once rather than twice.
-
----
-
-## What scripts cannot do
-
-**Scripts do not define stages, and they do not decide what a stage locks.** There is no
-`HistoryStages.addItem('bronze', 'minecraft:diamond')` and no `.stage('bronze')` on a recipe
-builder. Which items, tags, mods, recipes, dimensions, structures, biomes and mobs belong to a
-stage is set in the in-game editor, and only there.
-
-That is a deliberate difference from GameStages. History Stages is built around the editor: the
-stage files are what the editor shows and what the editor writes. A second source that could add
-locks would mean the editor no longer shows what is actually locked — you would open a stage, see
-four items, and be wrong. Debugging a pack where half the gating is invisible is worse than
-typing the ids in a GUI.
-
-What scripts do instead is the half that a GUI is bad at: reacting to changes, deciding *when* a
-stage opens, and gating your own content against stages the editor defined.
 
 ---
 
