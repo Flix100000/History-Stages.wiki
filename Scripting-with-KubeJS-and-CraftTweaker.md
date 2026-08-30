@@ -255,4 +255,4 @@ Then the id is yours, it never moves, and picking it in the editor sticks.
 
 **See also:** [Stage State & Events](Stage-State-and-Events) for the Java side of the same events ·
 [Lock Categories](Lock-Categories) for what the category ids mean ·
-[Integrations & API](Integrations-and-API) for the other integrations
+[Mod Compatibility](Mod-Compatibility) for the other integrations

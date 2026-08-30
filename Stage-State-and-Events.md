@@ -181,6 +181,46 @@ There is no "is stage X unlocked for player Y" method under `api`. The classes t
 * The `boolean` from `StageStates.unlockGlobal` / `unlockIndividual` — `false` means it was already unlocked. A blunt read, but a real one, and it is idempotent.
 * `StageEvent` — track changes from the moment your mod loads and keep your own view.
 
+
+---
+
+## Older versions and Fabric
+
+The rest of this page describes 6.0.0 on NeoForge. Two things differ elsewhere.
+
+### The class moved in 6.0.0
+
+Use the path that matches the version you target:
+
+| Version | Class |
+| :--- | :--- |
+| **6.0.0+ (NeoForge)** | `net.bananemdnsa.historystages.api.stage.StageEvent` |
+| **5.6.x and Forge 1.20** | `net.bananemdnsa.historystages.events.StageEvent` |
+
+Nothing else changed: the same four variants and the same accessors exist on both. Only the import
+line — or, if you name the class as a string from a script, that string.
+
+### Fabric
+
+Fabric has no addon API and no `StageEvent` bus class. The same four changes are exposed as Fabric
+`Event<>` listeners under `net.bananemdnsa.historystages.api.StageEvents`. Register them in your
+mod initializer:
+
+```java
+import net.bananemdnsa.historystages.api.StageEvents;
+
+StageEvents.UNLOCKED.register((stageId, displayName) ->
+        System.out.println("History Stages: Stage Unlocked: " + stageId));
+
+StageEvents.LOCKED.register((stageId, displayName) -> { /* ... */ });
+
+StageEvents.INDIVIDUAL_UNLOCKED.register((stageId, displayName, playerUuid) -> { /* ... */ });
+StageEvents.INDIVIDUAL_LOCKED.register((stageId, displayName, playerUuid) -> { /* ... */ });
+```
+
+They fire from the same central path, so a listener runs regardless of what caused the change —
+admin command, Research Pedestal, FTB Quests reward, or another mod's API call.
+
 ---
 
 → [Addon Development](Addon-Development)

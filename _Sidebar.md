@@ -15,10 +15,8 @@
 *   [Stage Graph](Stage-Graph)
 *   [Commands & Permissions](Commands-and-Permissions)
 *   [Configuration (TOML)](Configuration)
+*   [Mod Compatibility](Mod-Compatibility)
 *   [Scripting (KubeJS & CraftTweaker)](Scripting-with-KubeJS-and-CraftTweaker)
-
-## For Mod Developers
-*   [Integrations & API](Integrations-and-API)
 
 ## For Addon Developers
 *   [Addon Development](Addon-Development)
@@ -29,6 +27,9 @@
 *   [Config Sections](Config-Sections)
 *   [Editor Toolkit](Editor-Toolkit)
 *   [Stage State & Events](Stage-State-and-Events)
+
+## Project
+*   [Porting to Other Versions & Loaders](Porting-History-Stages)
 
 ## Community
 *   [Discord](https://discord.gg/BeZzxyZ9c4)
