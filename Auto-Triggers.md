@@ -170,6 +170,50 @@ public record RelicHoardTrigger(int count) implements TriggerCondition {
 
 A trigger like this supplies an authoring screen instead, by overriding `TriggerEditor.authoringScreen(Screen parent, Consumer<TriggerCondition> onCreated)`. The addon returns a screen rather than opening one, because the editor owns how its overlays are shown. Returning `null` — the default — keeps the built-in id picker.
 
+`RelicHoardTrigger` is a number, so its editor returns a `CountInputScreen` and is done in four lines:
+
+```java
+@Override
+public Screen authoringScreen(Screen parent, Consumer<TriggerCondition> onCreated) {
+    return new CountInputScreen(parent,
+            Component.translatable("editor.historystages.demo.auto_trigger.relic_hoard"),
+            "", 5, 1, 999,
+            count -> onCreated.accept(new RelicHoardTrigger(count)));
+}
+```
+
+### The third shape: one of a handful of named things
+
+An id list and a number do not cover everything either. A trigger whose content is a small, fixed vocabulary — a rarity, a weather state, a difficulty — has nothing worth searching and nothing to count. Building a searchable list over three rows is ceremony; typing a number to mean "rare" is worse.
+
+`ChoiceScreen` is that third shape. The demo's `RelicRarityTrigger` uses it:
+
+```java
+@Override
+public Screen authoringScreen(Screen parent, Consumer<TriggerCondition> onCreated) {
+    List<ChoiceOverlay.Option> rows = RelicRarityTrigger.RARITIES.stream()
+            .map(rarity -> ChoiceOverlay.Option.of(
+                    Component.translatable("editor.historystages.demo.rarity." + rarity).getString(),
+                    () -> onCreated.accept(new RelicRarityTrigger(rarity))))
+            .toList();
+    return new ChoiceScreen(parent,
+            Component.translatable("editor.historystages.demo.auto_trigger.relic_rarity"),
+            rows);
+}
+```
+
+Each row carries its own action, so a row is free to open the next question rather than finish — a choice, then a picker, then a count is three panels in a row. `ChoiceOverlay.Option.more(...)` marks a row that leads onwards with a chevron. Worth using: a row that looks final but opens another panel is the kind of surprise that makes people stop trusting the first click.
+
+So there are three tiers, and an addon should reach for the first one that fits:
+
+| The question | What to use |
+| :--- | :--- |
+| "Which of these hundreds of ids?" | `TriggerEditor.ofIdList` — one call, no UI code |
+| "How many?" | `authoringScreen` returning a `CountInputScreen` |
+| "Which of these four?" | `authoringScreen` returning a `ChoiceScreen` |
+
+Anything none of these fit is an `AbstractInputScreen` of your own — several fields, live validation, one confirm.
+
 → How to build that screen, and the widgets to build it from: **[Editor Toolkit](Editor-Toolkit)**.
 
 ---

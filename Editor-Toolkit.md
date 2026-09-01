@@ -343,7 +343,7 @@ The reason is worth knowing before you write a public class of your own that tou
 
 ## Widgets
 
-Everything under `net.bananemdnsa.historystages.api.editor.widget`. Fourteen types, and the built-in screens are made of these same fourteen.
+Everything under `net.bananemdnsa.historystages.api.editor.widget`. Sixteen types, and the built-in screens are made of these same sixteen.
 
 | Type | What it is |
 | :--- | :--- |
@@ -355,6 +355,8 @@ Everything under `net.bananemdnsa.historystages.api.editor.widget`. Fourteen typ
 | `InputField` | The declarative spec for one field on an `AbstractInputScreen`. `number` and `decimal` derive their typing filter, max length and range validator from the range itself. |
 | `InputValues` | The trimmed field values handed to `onConfirm`, produced only after validation passed — so the numeric getters cannot see malformed input. |
 | `CountInputScreen` | The ready-made "ask for one count or threshold" dialog, showing the subject id as its subtitle. |
+| `ChoiceOverlay` | A modal list of named choices: a title, one row per option, a click runs that option's action. For the question a searchable list is too heavy for and a number field cannot express — "which of these four". Rows carrying `Option.more` draw a chevron, marking a choice that opens another step. Arrow keys move the selection, Enter takes it, ESC closes. Implements `PickerOverlay`, so anything that can show a searchable list can show this. |
+| `ChoiceScreen` | That same list as a screen of its own, for `TriggerEditor.authoringScreen` and anywhere else a `Screen` is what gets returned. Picking a row or pressing ESC returns to the parent; a row that opens a screen of its own is free to do so. |
 | `FormattedTextScreen` | The dialog for text carrying format codes and placeholders: wrapping field, live preview underneath, codes and placeholders as buttons. Codes are written `&`, not `§`. |
 | `NumberStepper` | A bounded integer as minus, readout, plus. Clamps internally, greys a button out at its end of the range, and the readout doubles as a small digits-only field for wide ranges. |
 | `SearchBar` | The search field plus funnel-icon filter button, owning its text, focus and clipboard handling and an embedded `FilterDropdown`. |
