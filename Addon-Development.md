@@ -16,11 +16,13 @@
 | Stage settings group | your own settings on every stage | → [Stage Settings](Stage-Settings) |
 | Config section | your own section in the config screen | → [Config Sections](Config-Sections) |
 
+Two smaller windows sit beside them, both about recipes and both optional: → [Recipe types](#recipe-types).
+
 Each one is a NeoForge mod-bus event named `Register…Event`, fired once during mod loading. There is no static facade beside them and no registration method on `HistoryStagesAPI` — the events are the whole entry point.
 
 Reading which stages a player has unlocked, and reacting when that changes, is not an extension point: it is a plain API surface any mod can call, addon or not. → [Stage State & Events](Stage-State-and-Events).
 
-What you write to plug in is plain Java. A lock category, a requirement, a trigger condition or a settings group names no loader at all — of everything under `api`, only the nine `Register…Event` classes, `StageEvent` and `StageStates` mention NeoForge, and `ApiLoaderLeakGuardTest` fails if a twelfth appears.
+What you write to plug in is plain Java. A lock category, a requirement, a trigger condition or a settings group names no loader at all — of everything under `api`, only the eleven `Register…Event` classes, `StageEvent` and `StageStates` mention NeoForge, and `ApiLoaderLeakGuardTest` fails if a fourteenth appears.
 
 ## Two layers
 
@@ -88,6 +90,66 @@ public final class MyLocks {
 **What is still missing: asking.** Nothing is gated yet. History Stages has no idea when a villager trade is about to be offered — the addon owns that moment, hooks it itself, and calls `CategoryLocks.isLockedForPlayer(...)` there. Which stages to consult, global versus individual, and what this player has unlocked all stay on the History Stages side. → [Lock Categories](Lock-Categories).
 
 > **Note:** The `historystages` namespace is reserved for the built-in categories. An addon namespaces its ids with its own mod id (`yourmodid:trades`); `build()` rejects an id that has no namespace or uses the reserved one.
+
+## Recipe types
+
+Neither of these adds anything. They describe recipe types History Stages already sees, so it
+stops guessing about them. Both are optional, and both are fired once.
+
+### What your recipe type looks like in the editor
+
+`RegisterRecipeTypeMetaEvent`, fired during **client setup**.
+
+```java
+modEventBus.addListener(RegisterRecipeTypeMetaEvent.class, event -> event.register(
+        new RecipeTypeMeta("mymod:assembling", "mymod:assembler", 0xFF3399FF,
+                "recipe_type.mymod.assembling")));
+```
+
+Without it your recipes still appear in the recipe picker and still lock. They simply draw with
+no workstation icon, a neutral accent, and their registry id where a name would be. Registering
+here is cosmetic, not functional.
+
+`RecipeTypeMeta` takes four things:
+
+| Field | Meaning |
+| :--- | :--- |
+| `typeId` | registry id of the recipe type, e.g. `mymod:assembling` |
+| `workstationItemId` | **item** id standing for the station, or `""` for none |
+| `accentColor` | ARGB, drawn as the bar down the left of every card of this type |
+| `nameLangKey` | lang key for the display name, or `""` to fall back to the registry id |
+
+The station is an item id rather than an `ItemStack` on purpose. The table is read on the unit
+test classpath, which carries no Minecraft at all; the renderer resolves the id when it draws.
+
+Client setup rather than common setup, unlike every registration event that gates or stores:
+everything here is UI, so a listener registered on a dedicated server is never called.
+
+### That your recipe type can be gated per player
+
+`RegisterIndividualRecipeSupportEvent`, fired during **common setup** — this one gates and
+stores, so a dedicated server needs it too.
+
+```java
+modEventBus.addListener(RegisterIndividualRecipeSupportEvent.class,
+        event -> event.register("mymod:assembler"));
+```
+
+> **Only register a type whose station has its own menu.** An individual stage gates a recipe by
+> asking who is crafting, and that question has an answer only while a player is standing at the
+> station with its screen open. A furnace, a hopper or an autocrafter resolves recipes with nobody
+> there. Registering such a type makes the editor offer a per-player lock that cannot work: the
+> entry is written to the stage file and then silently does nothing.
+
+Vanilla seeds three — crafting, stonecutting and smithing. Everything else is global-only, which
+is why the recipe picker on an individual stage offers fewer recipes than on a global one, and
+says so above the list.
+
+### Both tables freeze
+
+Registration is legal only inside the listener. When dispatch ends the registry is frozen, and
+every reader — the picker, the card renderer, the load-time audit — may treat it as constant from
+then on.
 
 ## The worked example
 
