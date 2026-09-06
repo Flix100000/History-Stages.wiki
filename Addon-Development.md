@@ -71,13 +71,13 @@ The API generation equals the mod's major version: 6.x is generation 6, and a br
 @EventBusSubscriber(modid = "yourmodid", bus = EventBusSubscriber.Bus.MOD)
 public final class MyLocks {
 
-    public static final String CATEGORY_ID = "yourmodid:trades";
+    public static final String CATEGORY_ID = "yourmodid:quest_rewards";
 
     @SubscribeEvent
     public static void onRegisterCategories(RegisterLockCategoriesEvent event) {
         event.register(AddonLockCategory.<String>builder(CATEGORY_ID)
-                .tabLangKey("editor.yourmodid.tab.trades")
-                .tooltipLangKey("editor.yourmodid.tooltip.trades")
+                .tabLangKey("editor.yourmodid.tab.quest_rewards")
+                .tooltipLangKey("editor.yourmodid.tooltip.quest_rewards")
                 .storage(CategoryStorage.gson(String.class))
                 .matcher(String.class, String::equals)
                 .build());
@@ -87,9 +87,11 @@ public final class MyLocks {
 
 **What that already gets you:** the category has its own tab in the stage editor, a packmaker can add entries to it there, and the values are written into the `addons` block of the stage's JSON file. A stage file opened, edited, and saved on an instance that does not have your addon installed round-trips that block untouched, so entries survive an editing pass that could not interpret them.
 
-**What is still missing: asking.** Nothing is gated yet. History Stages has no idea when a villager trade is about to be offered — the addon owns that moment, hooks it itself, and calls `CategoryLocks.isLockedForPlayer(...)` there. Which stages to consult, global versus individual, and what this player has unlocked all stay on the History Stages side. → [Lock Categories](Lock-Categories).
+**What is still missing: asking.** Nothing is gated yet. History Stages has no idea when a quest reward is about to be handed out — the addon owns that moment, hooks it itself, and calls `CategoryLocks.isLockedForPlayer(...)` there. Which stages to consult, global versus individual, and what this player has unlocked all stay on the History Stages side. → [Lock Categories](Lock-Categories).
 
-> **Note:** The `historystages` namespace is reserved for the built-in categories. An addon namespaces its ids with its own mod id (`yourmodid:trades`); `build()` rejects an id that has no namespace or uses the reserved one.
+> **Note:** The `historystages` namespace is reserved for the built-in categories. An addon namespaces its ids with its own mod id (`yourmodid:quest_rewards`); `build()` rejects an id that has no namespace or uses the reserved one.
+
+> **This example used to gate villager trades, and no longer does.** Merchant offers are a built-in category now — `historystages:trades`, `historystages:trade_professions` and `historystages:trade_levels`, all three sharing one editor tab — so an addon reaching for them would be rebuilding what ships. The pattern is unchanged; only the example moved to something History Stages still knows nothing about.
 
 ## Recipe types
 

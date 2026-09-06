@@ -363,6 +363,8 @@ Everything under `net.bananemdnsa.historystages.api.editor.widget`. Sixteen type
 | `FilterDropdown` | The funnel button and its checkbox popup. Options sharing a non-null `groupId` are mutually exclusive; a null `groupId` makes an independent checkbox. |
 | `ToggleControl` | The editor's on/off switch: both halves side by side, the active one filled, and the fill travels when the value changes. A click sets the half it landed on rather than flipping, so clicking what is already set does nothing. Keep one `ToggleControl.State` per switch and call `update()` once a frame before `draw()`. |
 | `ToggleGeometry` | Where that switch's two halves begin and end. Names no Minecraft type, so a tab can lay a switch out — or work out which half a click meant — without drawing anything. |
+| `SegmentBar` | The same switch with more than two segments: the selected one filled, the fill travelling when it changes, a click selecting the segment it landed on rather than advancing. What a tab showing several sections under one label changes between them with. Keep one `SegmentBar.State` per bar and call `update()` once a frame before `draw()`. |
+| `SegmentBarGeometry` | The arithmetic under both, for any number of labels: segment width sized from the widest so nothing moves when the selection does, where segment *n* starts, and which one a click landed in. `ToggleGeometry` is the two-segment front door onto it and is unchanged — a value that is on or off is a different gesture from choosing which section you are looking at, and only the naming differs. |
 
 ## The hooks a tab may override
 
@@ -384,10 +386,11 @@ These are `default`, and a simple tab overrides none of them:
 | `boolean charTyped(char codePoint, int modifiers)` | `false` | Without it, no embedded field can be typed into. |
 | `@Nullable String iconItemId(int index)` | `null` | An item id to draw as an icon at the row's left. An id and not an `ItemStack`: a tab says what to show, the host decides how. |
 | `@Nullable String badgeText(int index)` | `null` | Short right-aligned text for a host-drawn row, such as `[NBT]`. |
+| `boolean hasAddButton()` | `true` | False for a tab with nothing to add to, and the host leaves its Add button out — a single value, or a fixed set of switches, where a button that opens nothing is worse than none. It lived on `DependencyTab` until the lock axis grew the same shape; a dependency tab that already overrides it needs no change. |
 
 Six input methods and not one, because drawing without input is a picture: an embedded number field would take its `+` / `−` clicks through `mouseClicked` and never see a typed digit, and a slider needs `mouseDragged` and `mouseReleased` besides.
 
-> **Note:** `iconItemId` and `badgeText` are honoured by the **dependency** editor. The stage editor still draws its item icons through a special case of its own and ignores both, so a lock-category tab that returns something there currently sees nothing. A self-drawing tab is unaffected — it paints its own icon through `EditorRowList`'s `leading` slot and its own badges through `badge`.
+> **Note:** `iconItemId` and `badgeText` are honoured by **both** editors. This used to be true of the dependency editor only; the stage editor now asks the tab as well. Its own built-in decorations still come first and a tab's answers are applied after them, so a lock-category tab that returns an icon or a badge is drawn, and badges stack rather than overwrite one another. A self-drawing tab is unaffected either way — it paints its own icon through `EditorRowList`'s `leading` slot and its own badges through `badge`.
 
 The rest of the interface is **not** `default`, and every tab supplies it — usually by extending `AbstractCategoryTab` or `AbstractDependencyTab` rather than by hand:
 

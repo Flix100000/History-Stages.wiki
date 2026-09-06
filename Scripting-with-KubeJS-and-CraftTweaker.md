@@ -104,7 +104,7 @@ HistoryStages.missingStages('items', 'minecraft:diamond', player)   // what is s
 The first argument is a **lock category id**. Use it to gate your own machine, your own GUI or
 your own tooltip the same way the mod gates its own content.
 
-Category ids are namespaced. The eleven built-in ones live under `historystages:`, and you may
+Category ids are namespaced. The fifteen built-in ones live under `historystages:`, and you may
 leave that off — `'items'` and `'historystages:items'` mean the same thing, the way a bare item id
 means `minecraft:`. A category added by an **addon mod** must be named in full (`'hsdemo:relics'`),
 because guessing a namespace for it would break the day two addons pick the same short name.
@@ -115,7 +115,9 @@ because guessing a namespace for it would break the day two addons pick the same
 historystages:items          historystages:mods            historystages:recipes
 historystages:tags           historystages:mod_exceptions  historystages:dimensions
 historystages:structures     historystages:biomes          historystages:attacklock
-historystages:spawnlock      historystages:interactionlock
+historystages:spawnlock      historystages:interactionlock historystages:fluids
+historystages:trades         historystages:trade_professions
+historystages:trade_levels
 ```
 
 ### Client scripts
