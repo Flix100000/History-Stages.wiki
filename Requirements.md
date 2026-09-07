@@ -69,7 +69,7 @@ The ID must be namespaced (`mymod:relic`), and `historystages` is reserved for t
 
 The evaluator receives one stored entry plus a `RequirementContext` (the player, the level, the deposited NBT, the group's key, the booster cost reduction, and the scope) and returns a `RequirementOutcome`.
 
-If your requirement remembers something between checks — anything a player hands in — write it into the deposited NBT under `ctx.progressKey("...")` rather than a key of your own. The suffix you pass identifies your requirement inside the group, so put something of your requirement's ID in it; the group is all that keeps two requirements' keys apart otherwise. The key names the group's identity and not its position, so what a player deposited stays with the requirement it was meant for when a packmaker reorders or deletes groups later.
+If your requirement remembers something between checks — anything a player hands in — write it into the deposited NBT under `ctx.progressKey("...")` rather than a key of your own. The suffix you pass identifies your requirement inside the group, so put something of your requirement's ID in it; the group is all that keeps two requirements' keys apart otherwise. The key names the group's identity, not its position, so what a player deposited stays with the requirement it was meant for when a packmaker reorders or deletes groups later.
 
 ```java
 private static RequirementOutcome check(IdCountEntry entry, RequirementContext ctx) {
