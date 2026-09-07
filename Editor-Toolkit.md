@@ -195,7 +195,7 @@ public static void onRegisterEditors(RegisterCategoryEditorsEvent event) {
         }
 
         @Override
-        public CategoryTab createTab(Runnable onChanged) {
+        public CategoryTab createTab(Runnable onChanged, StageScope scope) {
             return new DemoCategoryTab(DemoAddonCategory.category(),
                     (onSelect, alreadyAdded) -> {
                         GenericIdPicker picker = new GenericIdPicker(
@@ -221,7 +221,7 @@ Two things about that.
 
 `RegisterCategoryEditorsEvent` and `RegisterTriggerEditorsEvent` fire once on the client only, deliberately separate from the common-side events that register the category or the trigger type itself — the server gates with those, while a tab is pure UI. Registering a category and giving it no editor is legal and means exactly what it looks like: the category loads, stores and gates, it just cannot be edited in game.
 
-**`createTab(Runnable onChanged)` hands you the callback you must fire.** It is how the editor learns the stage is dirty and re-measures its scroll extent, and nothing calls it for you. Pass it down to whatever you build — `AbstractCategoryTab` takes it in its constructor and exposes it as the protected `markChanged()`, which is what the demo's `moveUp` calls. A tab that changes data without firing `onChanged` leaves the editor believing nothing happened.
+**`createTab(Runnable onChanged, StageScope scope)` hands you the callback you must fire.** It is how the editor learns the stage is dirty and re-measures its scroll extent, and nothing calls it for you. Pass it down to whatever you build — `AbstractCategoryTab` takes it in its constructor and exposes it as the protected `markChanged()`, which is what the demo's `moveUp` calls. A tab that changes data without firing `onChanged` leaves the editor believing nothing happened.
 
 `createTab` runs once, when the editor opens. `rebuildPicker()` is called from the screen's `init()`, which Minecraft runs again on **every window resize** — so the picker is rebuilt each time while the tab and its entries are created once and must survive. A tab that rebuilt its entry list from `init()` would throw the maintainer's edits away on a resize.
 
@@ -341,9 +341,31 @@ Four built-in popups can be offered from an addon's menu rather than rebuilt:
 
 The reason is worth knowing before you write a public class of your own that touches a screen: **a public class whose constructor names a Minecraft type is a class no unit test can build.** `new NbtItemEditScreen(...)` passed to a `Screen` parameter is an assignment between two Minecraft types, and the bytecode verifier loads *both* the instant it touches the enclosing class. While that expression sat inside `EntryAction`, every unit test that so much as named `EntryAction` died with a `NoClassDefFoundError` — from tests mentioning no screen at all. Behind a call into another class, the verifier's check happens over there instead, in a class nothing tests. `EntryActionContext.dataOnly` exists for the same reason from the other side: its two sinks are typed on Minecraft classes, which test source cannot name.
 
+## One tab, several sections
+
+Some categories are one decision. A packmaker gating a merchant answers three questions in one sitting — which offers, which professions, which levels — and three entries in a strip that already holds a dozen would bury the other nine. `CompositeCategoryTab` is one tab holding several category tabs, with a bar of sections above the list to change between them.
+
+```java
+new CompositeCategoryTab(
+        "mymod:relics",                          // the tab's own id
+        "editor.mymod.tab.relics",               // its label on the strip
+        "editor.mymod.tooltip.relics",           // its tooltip
+        List.of(new CompositeCategoryTab.Section(commonTab, "editor.mymod.relics.section.common"),
+                new CompositeCategoryTab.Section(rareTab,   "editor.mymod.relics.section.rare")),
+        scope)                                   // the scope createTab handed you
+```
+
+Return one from `createTab` and the host does the rest: it recognises the type, reserves the strip above the list and draws the bar. The bar is the host's, not the tab's — it is fixed above the scrolling area rather than sitting at the top of it, because a switcher that scrolls out of sight once a section fills the screen is a switcher nobody can find their way back to.
+
+**`load` and `store` reach every section, not just the visible one.** That is the whole reason this type exists rather than a tab that swaps its rows: the sections are a way of looking at the stage, and all of them are live. Storing only what was on screen would drop what a maintainer entered before switching sections, and they would find out when the stage came back without it.
+
+**Sections the current stage cannot use are greyed rather than hidden.** A section is disabled when the stage being edited is individual and the section's category does not serve that scope — which the tab reads from the section itself, so a category that changes its mind about scopes cannot leave a stale copy behind. A disabled section cannot be selected, the tab never opens on one, and the whole tab is only withheld from individual stages when *none* of its sections fits. That last rule is why the built-in entity tab still works per player: spawn locks are global-only, attack and interaction locks are not.
+
+Everything else about the tab answers for the section on screen — its entries, its rows, its picker, its right-click menu — because a row index means nothing else. The one exception is the number the strip shows in brackets after the tab's name, which sums every section: a tab holding twenty offers must not claim `(0)` because someone left it on another section.
+
 ## Widgets
 
-Everything under `net.bananemdnsa.historystages.api.editor.widget`. Sixteen types, and the built-in screens are made of these same sixteen.
+Everything under `net.bananemdnsa.historystages.api.editor.widget`. Nineteen types, and the built-in screens are made of these same nineteen.
 
 | Type | What it is |
 | :--- | :--- |
@@ -363,7 +385,8 @@ Everything under `net.bananemdnsa.historystages.api.editor.widget`. Sixteen type
 | `FilterDropdown` | The funnel button and its checkbox popup. Options sharing a non-null `groupId` are mutually exclusive; a null `groupId` makes an independent checkbox. |
 | `ToggleControl` | The editor's on/off switch: both halves side by side, the active one filled, and the fill travels when the value changes. A click sets the half it landed on rather than flipping, so clicking what is already set does nothing. Keep one `ToggleControl.State` per switch and call `update()` once a frame before `draw()`. |
 | `ToggleGeometry` | Where that switch's two halves begin and end. Names no Minecraft type, so a tab can lay a switch out — or work out which half a click meant — without drawing anything. |
-| `SegmentBar` | The same switch with more than two segments: the selected one filled, the fill travelling when it changes, a click selecting the segment it landed on rather than advancing. What a tab showing several sections under one label changes between them with. Keep one `SegmentBar.State` per bar and call `update()` once a frame before `draw()`. |
+| `SegmentBar` | The same switch with more than two segments: the selected one filled, the fill travelling when it changes, a click selecting the segment it landed on rather than advancing. For a control you draw inside your own `renderContent` — the bar above a `CompositeCategoryTab` is drawn by the host and needs nothing from you. Keep one `SegmentBar.State` per bar and call `update()` once a frame before `draw()`; pass one `disabled` flag per label, and hand `update()` a hovered index of `-1` for a segment nobody can choose. |
+| `TradeRowGeometry` | Where the parts of a trade row sit, in the merchant window's reading order: what it costs, an arrow, what you get. The painted zone is one fixed width for every row and the second price keeps its place even when an offer has only one, so the names all start at the same x and the list can be read down a column. Names no Minecraft type. |
 | `SegmentBarGeometry` | The arithmetic under both, for any number of labels: segment width sized from the widest so nothing moves when the selection does, where segment *n* starts, and which one a click landed in. `ToggleGeometry` is the two-segment front door onto it and is unchanged — a value that is on or off is a different gesture from choosing which section you are looking at, and only the naming differs. |
 
 ## The hooks a tab may override
