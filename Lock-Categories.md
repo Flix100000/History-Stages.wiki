@@ -2,29 +2,41 @@
 
 > **API generation 6** · Requires History Stages **6.0.0+** on **NeoForge 1.21**.
 > The addon platform does not exist on Fabric or Forge 1.20 yet.
-> History Stages 6.0.0 is still in development — parts of this page describe an API that is not published yet.
 
-**A lock category answers the question "what can be gated?" — and the eleven things History Stages ships with are themselves categories, registered through the same path an addon uses.**
+**A lock category answers the question "what can be gated?" — and the sixteen things History Stages ships with are themselves categories, registered through the same path an addon uses.**
 
 Items, tags, mods, structures, biomes, dimensions and the three entity locks are not hardcoded branches inside the lock engine. Each one is an entry in a registry that says three things: where its entries live on a stage, how they serialise, and how to recognise one of its subjects at runtime. Everything after that — walking the stages, global versus individual, skipping what the player has already unlocked, deduplicating the answer — happens on the mod's side, once, for built-ins and addons alike.
 
 | Built-in category | Gates | Scopes |
 | :--- | :--- | :--- |
 | `historystages:items` | Item ids, optionally narrowed by NBT / data components | Global + Individual |
+| `historystages:fluids` | What a stack is *carrying* — one entry covers the vanilla bucket, every modded bucket and every tank item | Global + Individual |
 | `historystages:tags` | Item tags | Global + Individual |
 | `historystages:mods` | Every item from a mod id | Global + Individual |
 | `historystages:mod_exceptions` | Carves items back out of a mod lock; gates nothing on its own | Global + Individual |
-| `historystages:recipes` | Recipe ids | Global only |
+| `historystages:recipes` | Recipe ids | Global + Individual¹ |
 | `historystages:dimensions` | Dimension ids | Global + Individual |
 | `historystages:attacklock` | Entities a player may not damage | Global + Individual |
-| `historystages:spawnlock` | Entity spawns, by source and dimension | Global only |
+| `historystages:spawnlock` | Entity spawns — by source, and under conditions of place, time and weather | Global only |
 | `historystages:interactionlock` | Non-combat entity interactions | Global + Individual |
+| `historystages:trades` | Single merchant offers, named by merchant, level and both sides of the trade | Global + Individual |
+| `historystages:trade_professions` | A merchant profession, optionally only some of its five levels | Global + Individual |
+| `historystages:trade_levels` | A merchant level, for every profession at once | Global + Individual |
 | `historystages:structures` | Structure ids and structure tags | Global + Individual |
 | `historystages:biomes` | Biome ids and biome tags | Global + Individual |
+| `historystages:zones` | Named areas a pack author draws themselves, each with its own rules | Global + Individual² |
+
+¹ Individually only at the stations that know which player is standing at them — crafting table, the 2×2 inventory grid, stonecutter, smithing table. → [Global vs Individual Stages](Global-vs-Individual-Stages) has the full list of what a per-player recipe gate does and does not reach.
+
+² Zones are in **beta** — the category is younger than the rest and still growing. Its one scope exception is the "no mob spawns" rule, which is global-only for the same reason `spawnlock` is. → [Stage Configuration](Stage-Configuration#zones).
 
 Blocks have no category of their own — a block is gated through its item id in `historystages:items`.
 
-The unit is the **editor tab**, not the JSON key: attack, spawn and interaction locks are three categories even though all three live inside one `entities` object on disk. → [Stage Configuration](Stage-Configuration) covers what those built-in fields mean for a packmaker.
+Neither the tab nor the JSON key is the unit — **the question is.** A category is one thing the lock engine can be asked, and the two containers around it group by whatever is convenient at that end.
+
+It comes apart in both directions. Attack, spawn and interaction are three categories sharing one `entities` object on disk *and* one tab, with a segment bar changing between the three sections; trades do the same with offers, professions and levels under `trades`. Both group coarser than the questions, because a packmaker gating a mob — or a merchant — thinks about one subject rather than three. Items go the other way: `items`, `tags` and `mods` are three categories, three keys and three tabs, and every one of them is a way of naming an item. Count the questions, not the tabs. → [Stage Configuration](Stage-Configuration) covers what those built-in fields mean for a packmaker.
+
+A section whose category does not serve the stage you are editing is greyed on the bar rather than hidden, and says why on hover — spawn locks on an individual stage are the one built-in case. The tab itself only disappears when *none* of its sections fits, so the two entity categories that do work per player stay reachable.
 
 ## Registering a category
 
@@ -56,13 +68,13 @@ public static void onRegisterCategories(RegisterLockCategoriesEvent event) {
 | `storage(CategoryStorage<T>)` | Turns `List<T>` into the JSON stored on a stage and back. `CategoryStorage.gson(Type.class)` covers the ordinary case in one line. Required. |
 | `matcher(Class<S>, CategoryMatcher<T, S>)` | Teaches the category to recognise its own subjects: does one stored entry gate one runtime object. Optional — without it the category still stores entries and shows a tab, it just never gates anything. |
 
-One further builder method is worth knowing: `supportedScopes(StageScope...)`. A category means something in both scopes unless it says otherwise; pass only `StageScope.GLOBAL` for something that cannot sensibly be gated per player, the way recipes and spawn locks cannot. An empty set is rejected, because a category that supports no scope can never gate anything.
+One further builder method is worth knowing: `supportedScopes(StageScope...)`. A category means something in both scopes unless it says otherwise; pass only `StageScope.GLOBAL` for something that cannot sensibly be gated per player, the way spawn locks cannot. An empty set is rejected, because a category that supports no scope can never gate anything.
 
 `CategoryStorage.read` must never throw. Stage files are hand-edited, and one malformed entry has to cost that entry rather than take stage loading down with it — the built-in `gson` storage swallows a `JsonParseException` per element and returns what it could read.
 
 ## Namespacing
 
-`historystages` is reserved for the eleven built-ins. An addon namespaces its category ids with its own mod id — `hsdemo:relics`, `mymod:villagertrades` — and this is a requirement rather than a convention: `AddonLockCategory.build()` rejects an id with no `:` at all, and rejects the `historystages` namespace outright.
+`historystages` is reserved for the sixteen built-ins. An addon namespaces its category ids with its own mod id — `hsdemo:relics`, `mymod:villagertrades` — and this is a requirement rather than a convention: `AddonLockCategory.build()` rejects an id with no `:` at all, and rejects the `historystages` namespace outright.
 
 ```java
 // The id passed to builder(), as judged by build():
@@ -146,7 +158,7 @@ Both are optional, and a category that stays silent is still **correct**, just s
 
 > **A category must over-estimate its keys, never under-estimate.** List every id that `gates` could possibly answer "yes" to on this stage, including the ones whose real answer depends on something else — an NBT criterion, a spawn source, a held item. The exact check still runs afterwards on the candidates, so a key too many costs one comparison. **A key too few means the stage is never asked, and the thing it should gate is silently unlocked.** That is the failure mode: no crash, no log line, no error in the debug output — a lock that simply is not there.
 
-The same warning has teeth for a category whose `gates` reads a neighbouring category on the same stage: the ids from that neighbour belong in `indexKeys` too. The built-in attack lock is the worked example — it also gates entities named by a source-less spawn lock, so it indexes both lists. Filing it under its attack locks alone would leave every entity gated only by a spawn lock quietly attackable.
+The same warning has teeth for a category whose `gates` reads a neighbouring category on the same stage: the ids from that neighbour belong in `indexKeys` too, or the stage is never asked and the thing it should gate is quietly free. The built-in attack lock used to be the worked example — until 6.0.0 it also gated entities named by a source-less spawn lock, and had to index both lists. That implication is gone, and the attack lock now indexes only its own entries; the trap it illustrates has not gone anywhere.
 
 An addon almost never needs to override `gates` at all. Supplying `matches` gets the loop over the category's own entries for free, and that is the whole answer for every addon category.
 

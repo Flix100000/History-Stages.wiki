@@ -68,6 +68,12 @@ Each entry in `"triggers"` requires a `"type"` field and type-specific parameter
 | `"block_break"` | `"id"` | Player breaks the block |
 | `"advancement"` | `"id"` | Player earns the advancement |
 | `"playtime"` | `"days"` | Player has been online for N in-game days |
+| `"stat"` | `"category"`, `"id"`, `"count"` | A vanilla statistic reaches `count` |
+| `"xp_level"` | `"level"` | Player reaches the experience level |
+| `"effect"` | `"id"` | Player is given the status effect |
+| `"weather"` | `"state"` | The weather in the player's dimension |
+| `"day_count"` | `"days"` | The world reaches day N |
+| `"world_time"` | `"preset"`, `"from"`, `"to"` | The time of day |
 
 The `"entity"` trigger supports an optional `"sub_mode"` field to restrict which interaction counts:
 
@@ -77,6 +83,45 @@ The `"entity"` trigger supports an optional `"sub_mode"` field to restrict which
 | `"kill"` | Only killing the entity counts |
 | `"interact"` | Only right-clicking the entity counts |
 
+#### The `"stat"` trigger
+
+The generic one, and usually the one you want. `"category"` names which of the nine vanilla statistic types to read, and `"id"` is looked up in that category's registry:
+
+| `category` | `id` comes from | Example |
+| :--- | :--- | :--- |
+| `"custom"` | The custom-stat registry | `minecraft:fish_caught` |
+| `"mined"` | Blocks | `minecraft:diamond_ore` |
+| `"crafted"` | Items | `minecraft:bread` |
+| `"used"` | Items | `minecraft:diamond_pickaxe` |
+| `"broken"` | Items | `minecraft:iron_axe` |
+| `"picked_up"` | Items | `minecraft:emerald` |
+| `"dropped"` | Items | `minecraft:rotten_flesh` |
+| `"killed"` | Entity types | `minecraft:zombie` |
+| `"killed_by"` | Entity types | `minecraft:creeper` |
+
+Because `"custom"` reaches the whole custom-stat registry, several things that look like they would need triggers of their own do not: fishing (`minecraft:fish_caught`), sleeping (`minecraft:sleep_in_bed`), distance walked (`minecraft:walk_one_cm`), time riding, damage dealt. Before asking for a new trigger type, check whether the game already counts it.
+
+`"count"` is clamped to at least 1 — a threshold of 0 would be met by every player before they had done anything. A `"category"` this build does not know, or an `"id"` missing from its registry, never fires.
+
+#### The `"weather"` trigger
+
+`"state"` is one of `"clear"`, `"rain"` or `"thunder"`.
+
+`"rain"` matches a thunderstorm as well, because vanilla's own `isRaining()` does. Use `"thunder"` when you mean only the storm, and `"clear"` for dry weather.
+
+#### The `"world_time"` trigger
+
+`"preset"` is one of `"day"`, `"sunset"`, `"night"`, `"sunrise"` or `"custom"`:
+
+| `preset` | Window (ticks) |
+| :--- | :--- |
+| `"day"` | 0 – 11999 |
+| `"sunset"` | 12000 – 12999 |
+| `"night"` | 13000 – 22999 |
+| `"sunrise"` | 23000 – 23999 |
+
+With `"custom"`, `"from"` and `"to"` are read instead, both clamped to 0 – 23999. `"from"` above `"to"` is a window running across midnight, not an empty one — `22000` to `2000` is the four hours around midnight. The named presets carry their own window, so they write no `"from"` or `"to"` into the file.
+
 #### Examples
 
 ```json
@@ -84,7 +129,14 @@ The `"entity"` trigger supports an optional `"sub_mode"` field to restrict which
   { "type": "item", "id": "minecraft:diamond" },
   { "type": "biome", "id": "minecraft:jungle" },
   { "type": "entity", "id": "minecraft:villager", "sub_mode": "interact" },
-  { "type": "playtime", "days": 3 }
+  { "type": "playtime", "days": 3 },
+  { "type": "stat", "category": "used", "id": "minecraft:diamond_pickaxe", "count": 50 },
+  { "type": "xp_level", "level": 30 },
+  { "type": "effect", "id": "minecraft:blindness" },
+  { "type": "weather", "state": "thunder" },
+  { "type": "day_count", "days": 7 },
+  { "type": "world_time", "preset": "night" },
+  { "type": "world_time", "preset": "custom", "from": 22000, "to": 2000 }
 ]
 ```
 

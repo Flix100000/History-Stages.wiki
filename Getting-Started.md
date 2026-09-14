@@ -11,6 +11,12 @@ To integrate History Stages into a modpack, the following dependencies are requi
     *   [JEI (Just Enough Items)](https://www.curseforge.com/minecraft/mc-mods/jei) or [EMI (Everything Modded Items)](https://modrinth.com/mod/emi) for visual recipe overlays. These mods display locked recipes with a "Locked" indicator.
     *   [Jade](https://modrinth.com/mod/jade) (CurseForge: [Jade](https://www.curseforge.com/minecraft/mc-mods/jade)) for enhanced in-game tooltips. Jade displays required stage information when players look at locked blocks, entities, armor stands, or item frames.
 
+## Server and Client Need the Same Version
+
+**A 6.0.0 client cannot join a server running an older History Stages, and the other way round.** The stage sync changed its wire format in 6.0.0 — the definitions travel compressed now — so the network version was raised alongside it. A mismatch is refused at the door with the loader's "incompatible mod" screen, which is deliberate: the old format would otherwise have been read as garbage and dropped the connection with no explanation.
+
+Update both sides together. Within 6.x this does not come up again unless the release notes say so.
+
 ## Creating Stages
 
 Stages can be defined and managed using two methods:

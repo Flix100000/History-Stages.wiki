@@ -2,7 +2,6 @@
 
 > **API generation 6** · Requires History Stages **6.0.0+** on **NeoForge 1.21**.
 > The addon platform does not exist on Fabric or Forge 1.20 yet.
-> History Stages 6.0.0 is still in development — parts of this page describe an API that is not published yet.
 
 **The same toolkit serves all five extension points, and that is the whole reason an addon's tab looks like a built-in one — it is built from the same widgets.**
 
@@ -143,7 +142,7 @@ Three things in there are worth pulling out.
 
 Reading and writing are not overridden at all. `load` and `store` come down untouched from `StringListCategoryTab`, which goes through `LockCategory.read` / `write` — so a tab and a lock check can never disagree about where a category's entries live.
 
-## EditorRowList and its four slots
+## EditorRowList and its slots
 
 `EditorRowList` is the editor's card row as a widget: chrome, hover lift, the staggered slide-in, the marquee for text too long to fit, the badge stack and hit testing. It does **not** own scrolling — the host screens keep their own scrollbar and smooth-scroll animation. Keep one instance per tab.
 
@@ -153,10 +152,15 @@ Inside the builder handed to `render`, a row declares what goes in it, never how
 | :--- | :--- | :--- |
 | `leading` | `Row leading(int width, RowPainter painter)` | Reserves `width` pixels at the row's left edge and lets you paint them yourself — a colour block, a swatch, anything. The only free-form slot. |
 | `text` | `Row text(String text)` | The row's main label. Marquees on hover when it does not fit, and is ellipsised otherwise. |
+| `subtitle` | `Row subtitle(String text)` / `Row subtitle(String text, int colour)` | A second, dimmer line under the label. Drawn only when the list was built with room for it — at the default row height it is ignored, so setting one on a normal list changes nothing rather than producing a clipped half-line. Cut rather than marqueed: two lines chasing each other under one cursor is noise. |
 | `badge` | `Row badge(String text)` / `Row badge(String text, int colour)` | Short right-aligned text such as `[NBT]`. Several stack right to left in declaration order. Defaults to the editor's gold. |
 | `button` | `Row button(String label, Runnable onClick)` / `Row button(String label, @Nullable String tooltip, Runnable onClick)` | A badge with a hit zone and a handler. |
+| `dropdown` | `Row dropdown(String label, @Nullable String tooltip, boolean expanded, SlotClick onClick)` | A button wearing the caret every other menu in the editor wears. The handler is told the slot's rectangle so a popup can hang off it. Use it only when a menu really opens — a caret over something that merely cycles teaches people not to trust the first click. |
+| `toggle` | `Row toggle(boolean value, @Nullable String tooltip, ToggleClick onPick)` | The editor's on/off switch as a slot, for a row whose whole content is one yes-or-no. Picked, not flipped: clicking the side already showing is a no-op, so a double click does not undo itself. Never draw a button labelled "on"/"off" instead — that is a third way of drawing the same question. |
 
-Four slots and no more — the set was read off the seven built-in dependency tabs rather than invented, and a row needing something outside it paints it through `leading`.
+The set was read off the built-in tabs rather than invented, and a row needing something outside it paints it through `leading`.
+
+For a two-line row, build the list with a height that leaves room — `new EditorRowList(32)` — and override `contentHeight(int)` to return `rows.heightForRows(count)`. The default on `EditorTab` measures at the standard height, and a host scrolling by that measurement cuts the last rows off.
 
 **The button in the demo tab is real editing, not decoration.** `moveUp` mutates the live `entries()` list and calls `markChanged()`; a category's entry order is part of what `store` writes back through `LockCategory.write`. Pressing that button changes the stage file. `Row.isHovered()` is set before your builder runs, so a builder can also decide to show something only while the cursor is on that row.
 
@@ -373,7 +377,7 @@ Everything under `net.bananemdnsa.historystages.api.editor.widget`. Nineteen typ
 | `AbstractInputScreen` | A modal built from a declarative list of `InputField` specs — builds the boxes, lays them out, validates live, and shows the first error above the button row. Errors stay hidden until the user has typed or pressed confirm once. |
 | `AbstractSearchableList<T>` | The scaffold behind every picker overlay: search bar, filter dropdown, panel frame, scrollbar maths, input handling, show and hide. Implements `PickerOverlay`. |
 | `PickerOverlay` | The interface a host screen needs from any overlay — show it, draw it, hand it input, ask whether it is still up. What `EditorTab.activeOverlay()` returns. |
-| `EditorRowList` | The editor's card row: chrome, hover, slide-in, marquee, badge stack, hit testing. Four slots per row. |
+| `EditorRowList` | The editor's card row: chrome, hover, slide-in, marquee, badge stack, hit testing. Seven slots per row. |
 | `InputField` | The declarative spec for one field on an `AbstractInputScreen`. `number` and `decimal` derive their typing filter, max length and range validator from the range itself. |
 | `InputValues` | The trimmed field values handed to `onConfirm`, produced only after validation passed — so the numeric getters cannot see malformed input. |
 | `CountInputScreen` | The ready-made "ask for one count or threshold" dialog, showing the subject id as its subtitle. |

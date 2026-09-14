@@ -2,7 +2,6 @@
 
 > **API generation 6** · Requires History Stages **6.0.0+** on **NeoForge 1.21**.
 > The addon platform does not exist on Fabric or Forge 1.20 yet.
-> History Stages 6.0.0 is still in development — parts of this page describe an API that is not published yet.
 
 **History Stages 6.0.0** is an addon platform: another mod can register its own kind of gated content, its own way to earn a stage, and its own tabs in the in-game editor, without a fork and without a mixin.
 

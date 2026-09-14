@@ -42,7 +42,7 @@ Booster blocks placed directly **underneath** an active Research Pedestal modify
 *   **Speed reduction** shortens the research time (capped at 90%, i.e. research runs up to 10x faster).
 *   **Cost reduction** reduces the count of any item-deposit dependencies. The reduction is locked into the scroll on the first deposit, so it cannot be exploited by swapping boosters mid-research.
 
-Boosters are configured in `historystages-common.toml` under the `researchBoosters` list. Each entry is a comma-separated string:
+Boosters are configured in `historystages/settings/gameplay.toml` under the `researchBoosters` list. Each entry is a comma-separated string:
 
 ```
 "block_id, speed_percent, cost_percent, tier, mode"
@@ -92,9 +92,9 @@ Research Scrolls are key items for unlocking stages. Different types of scrolls 
 
 ## Configuring the Scroll Tooltip
 
-The tooltip shown on a Research Scroll is fully configurable via `historystages-common.toml` under `scroll_tooltip.lines` (also editable in-game through a dedicated screen in the [Config Editor](In-Game-Editor#config-editor)). Each entry is a pipe-delimited string: `id|enabled|spacerBefore|style|text`.
+The tooltip shown on a Research Scroll is fully configurable via `historystages/settings/gameplay.toml` under `scroll_tooltip.lines` (also editable in-game through a dedicated screen in the [Config Editor](In-Game-Editor#config-editor)). Each entry is a pipe-delimited string: `id|enabled|spacerBefore|style|text`.
 
-*   `id` — which section this line controls. The item name (`name`) is always shown first and cannot be reordered. The movable sections are, in configurable order: `individual_badge`, `owner`, `info1`, `info2`, `tier`, `dependencies`. The dependency block itself is built from further sub-templates (`dep.header`, `dep.item`, `dep.stage`, `dep.individual`, `dep.xp`, `dep.separator`) and icon/color options (`dep.icon_fulfilled`, `dep.icon_open`, `dep.icon_unknown`, `dep.color_fulfilled`, `dep.color_open`).
+*   `id` — which section this line controls. The item name (`name`) is always shown first and cannot be reordered. The movable sections are, in configurable order: `individual_badge`, `owner`, `info1`, `info2`, `tier`, `dependencies`. The dependency block itself is built from further sub-templates (`dep.header`, `dep.group_header`, `dep.item`, `dep.stage`, `dep.individual`, `dep.xp`, `dep.separator`) and icon/color options (`dep.icon_fulfilled`, `dep.icon_open`, `dep.icon_unknown`, `dep.color_fulfilled`, `dep.color_open`).
 *   `enabled` — whether the section is shown at all.
 *   `spacerBefore` — whether a blank line is inserted before the section.
 *   `style` — `+`-joined Minecraft chat formatting names (e.g. `gray+italic`). Leave empty to use the built-in default color.
@@ -102,13 +102,32 @@ The tooltip shown on a Research Scroll is fully configurable via `historystages-
 
 Unknown IDs are ignored, and any known ID missing from the list falls back to its built-in default — existing configs keep working as new sections are added in future updates.
 
-The related `scroll_tooltip.hideFulfilledDependencies` toggle hides dependency lines the player has already met from the list, so only outstanding requirements are shown.
+**AND and OR are printed in two different places, because they mean two different things.** `dep.group_header` sits above a group and says how that group's own entries combine — *All of* or *One of*. `dep.separator` sits between two groups and always says AND, because groups are always joined by AND. They used to be one line, which printed one group's logic in the gap before the next and made an OR group look like it applied to everything after it.
+
+The related `scroll_tooltip.hideFulfilledDependencies` toggle hides dependency lines the player has already met from the list, so only outstanding requirements are shown. Visibility is worked out before a switched-off line drops away, so a met entry whose line is hidden still settles its OR group.
 
 ## The Open Scroll Document
 
-Once a Research Scroll has been researched (or an already-unlocked scroll is opened), it becomes an **open scroll** — a distinct item that, when used, opens a dedicated book-style GUI (the "open scroll document") describing the stage in full: an overview page plus `items`, `creatures`, and `world` (structures/biomes/dimensions) chapters. Locked entries inside the document are shown as silhouettes by default (`open_scroll.lockedDisplay = "obscured"`), or normally if set to `"visible"`.
+Once a Research Scroll has been researched (or an already-unlocked scroll is opened), it becomes an **open scroll** — a distinct item that, when used, opens a dedicated book-style GUI (the "open scroll document") describing the stage in full: an overview page plus `items`, `creatures`, and `world` chapters. Locked entries inside the document are shown as silhouettes by default (`open_scroll.lockedDisplay = "obscured"`), or normally if set to `"visible"`.
 
-Chapters, the overview layout, search, entry IDs, sort order, and page ink colors are all configurable under `open_scroll` in `historystages-common.toml` — see [Configuration](Configuration). An open scroll can be resealed back into a closed Research Scroll via a `reseal_scroll` recipe.
+The **world** chapter is the catch-all for everything that is neither an item nor a creature, grouped under its own headings:
+
+| Group | Contents |
+| :--- | :--- |
+| Dimensions, Structures, Biomes | As before. |
+| Zones | By name. A zone nobody has named has nothing to show and is left out; the same name used in two worlds appears once. |
+| Fluids | Under their real in-game name rather than their registry ID. |
+| Merchant Professions | The profession, with the gated levels named. |
+| Trade Offers | The single offers. The merchant, the price and the levels are in the tooltip; an offer that applies to every merchant says so. |
+| Merchant Levels | Levels gated across every profession at once. |
+
+A group with nothing in it gets no heading at all.
+
+Because the chapter is no longer only about places, its counter on the overview page reads **world entries** rather than naming locations.
+
+Recipes, mods, mod exceptions and addon categories are deliberately **not** on the scroll. A scroll is a player-facing description of what a stage holds back, and those four are authoring concepts rather than things a player can point at.
+
+Chapters, the overview layout, search, entry IDs, sort order, and page ink colors are all configurable under `open_scroll` in `historystages/settings/gameplay.toml` — see [Configuration](Configuration). An open scroll can be resealed back into a closed Research Scroll via a `reseal_scroll` recipe.
 
 ### Reading from a Lectern
 

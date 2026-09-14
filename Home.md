@@ -22,11 +22,14 @@ History Stages allows for the restriction of various game elements until specifi
 *   **Items & Blocks:** Prevent usage, equipping, or interaction.
 *   **Recipes:** Display a "Locked" overlay in recipe viewers (JEI/EMI) instead of hiding them. Locked items and recipes can optionally be hidden from JEI entirely via `hideLockedItemsInJei` / `hideLockedRecipesInJei`.
 *   **Tags & Mods:** Lock entire item tags or all items from specific mod IDs.
+*   **Fluids:** Lock a fluid rather than a container, so one entry covers the vanilla bucket, every modded bucket and every tank item that holds it — along with the recipes producing or consuming it.
 *   **NBT Data:** Lock items based on specific NBT criteria (e.g., specific enchantments).
 *   **Dimensions:** Restrict access to specific dimensions.
 *   **Structures:** Prevent players from entering specific structures until the required stage is unlocked. Supports plain structure IDs (e.g. `minecraft:stronghold`) and structure tags via a `#` prefix (e.g. `#minecraft:village`). The mod builds a tight, piece-aware lock zone around each structure with a red force-field overlay, cancels right-clicks, left-clicks, and projectile impacts inside the zone, and can optionally deal periodic damage. Structures can also be capped on how often they're allowed to generate instead of being blocked outright.
 *   **Biomes:** Prevent players from surviving in specific biomes until the required stage is unlocked, with the same effect/damage/message toolkit as structure locking.
-*   **Entities:** Prevent players from attacking specific mobs (`attacklock`), block non-combat interactions like breeding or mounting (`interactionlock`), or prevent mobs from spawning entirely (`spawnlock`).
+*   **Entities:** Prevent players from attacking specific mobs (`attacklock`), block non-combat interactions like breeding or mounting (`interactionlock`), or write a full spawn rule (`spawnlock`) — by source, dimension, biome, height, light, time, weather and moon phase, either while the stage is locked or only after it opens. The same rule can add biomes an entity spawns in rather than take them away.
+*   **Zones:** Draw your own areas out of cubes, spheres and cylinders, each with its own rules — message, damage, potion effects, blocked interactions, explosion protection, a hard barrier, spawn suppression, and a visible force field. **Beta.**
+*   **Merchant Trades:** Gate single offers, whole villager professions, or merchant levels across every profession at once.
 *   **Loot:** Remove or replace locked items in chest loot and mob drops.
 *   **Block Interactions:** Prevent opening GUIs of locked blocks (e.g., chests, furnaces) and significantly reduce mining speed.
 

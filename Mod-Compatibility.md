@@ -16,6 +16,19 @@ without it.
 | **Curios API** | When Curios is present, History Stages extends its item-locking checks to Curio slots, preventing players from equipping locked items into trinket, ring, belt, or other Curios-managed slots. *Forge / NeoForge only — Curios does not exist for Fabric.* |
 | **Accessories** | When the Accessories mod is present, History Stages registers a `CanEquipCallback` analogous to the Curios integration. Locked items are refused at equip time in accessory slots, with the same actionbar feedback used elsewhere. Vanilla armor slots rendered through Accessories' wrapping container UI are also covered. |
 
+---
+
+## Fluid locks and other mods' tanks
+
+A [fluid lock](Stage-Configuration#fluid-locking) reaches further into other mods than most lock types, so it is worth knowing where it stops.
+
+**What it does reach:** any item that reports what it is carrying. That is the vanilla bucket, every modded bucket, and every filled tank item in the pack, without a single item ID being listed. It also reaches the recipes — gating a fluid takes every recipe producing or consuming it out of crafting and out of the recipe browser, including recipes belonging to other mods' machines.
+
+**What it does not reach:**
+
+*   **Pumps, pipes and placed tanks.** A player who already has the fluid in a tank can keep moving it. Gating that would mean taking their fluid interface away from other mods' blocks, which crashes inside foreign code and cannot be caught from outside. In practice it rarely matters, because with the recipes and the buckets gone there is no way to fill the first tank.
+*   **Foreign display names.** A name or tooltip override on a fluid entry is applied to the container item, so another mod's tank GUI — and Jade's tank readout — keep showing the fluid's real name.
+
 **KubeJS and CraftTweaker** are integrations too, but they are big enough to have their own page:
 **→ [Scripting (KubeJS & CraftTweaker)](Scripting-with-KubeJS-and-CraftTweaker)**.
 

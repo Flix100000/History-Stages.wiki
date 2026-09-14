@@ -27,7 +27,7 @@ Two related toggles: `respectHiddenDisplay` (default `true`) applies each stage'
 
 ## Layout and Appearance
 
-`[canvas]` controls the graph surface itself: background style (`GRID`, `SOLID`, or `TEXTURE` with a configurable texture), grid size, initial/min/max zoom, whether the view auto-fits on open, and whether node/edge animations are enabled.
+`[canvas]` controls the graph surface itself: background style (`GRID`, `SOLID`, or `TEXTURE` with a configurable texture), the base colour under it (`backgroundColor`, default `#17171A` — it shows through the grid, stands alone for `SOLID`, and takes over wherever a texture cannot be loaded), grid size, initial/min/max zoom, whether the view auto-fits on open, and whether node/edge animations are enabled.
 
 `[edges]` controls how dependency lines are drawn: separate colors and line styles (`SOLID`/`DASHED`) for met vs. open dependencies, line width, routing (`STRAIGHT`, `ORTHOGONAL`, or `CURVED`), arrowheads, and the style used for "OR" dependency groups (dashed by default — this is the sole visual signal that a group is an OR rather than an AND).
 
@@ -44,8 +44,32 @@ Beyond the graph-wide defaults, individual stages can have their own style, opti
 *   A **description** (literal text or a translation key) shown in its detail window.
 *   A base **style** applied in every lock state.
 *   Per-state **style overrides** (`unlocked` / `reachable` / `locked`) layered on top of the base style.
+*   A **background** the whole map takes on once the stage is unlocked — see below.
 
 Overridable fields are the same set as the TOML style blocks (shape, size, border, fill, label, checkmark, etc.). Resolution order is: built-in default → `graph.toml` defaults → the stage's own base style → the stage's per-state override. This lets a modpack creator make a single milestone stage look distinct (a hexagon, a unique color) without changing the graph's overall theme.
+
+### The Background Changes As You Progress
+
+A stage can carry a `background` block of its own, and the map then takes it on once that stage is unlocked — so the map visibly moves on as a pack is played rather than looking the same on day one and day sixty.
+
+```json
+{
+  "global": {
+    "iron_age": {
+      "background": { "mode": "SOLID", "color": "#181899" }
+    }
+  }
+}
+```
+
+All three fields — `mode`, `texture`, `color` — are optional; an empty one falls back to `graph.toml`. The block is edited from the graph's style window, in its own **Background** tab.
+
+Four things about it are worth knowing, because each of them otherwise reads as a bug:
+
+*   **Whose background wins:** the **most recently unlocked** stage that has one, worked out per player, with global and individual stages competing in the same pool. Taking that stage away again hands the map to the next most recent.
+*   **Only players see it.** The editor always draws `graph.toml`, so an operator laying the graph out sees the theme rather than whatever they happen to have unlocked.
+*   **Worlds from before 6.0.0 have no unlock times.** Until something is unlocked again, the deepest already-unlocked stage in the tree wins — the closest guess at "latest" without a clock.
+*   **Unlocking something already unlocked does not make it the newest.** The recorded time is the first unlock.
 
 ## Configuring In-Game
 
