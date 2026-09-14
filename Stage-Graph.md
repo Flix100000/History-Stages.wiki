@@ -31,7 +31,7 @@ Two related toggles: `respectHiddenDisplay` (default `true`) applies each stage'
 
 `[edges]` controls how dependency lines are drawn: separate colors and line styles (`SOLID`/`DASHED`) for met vs. open dependencies, line width, routing (`STRAIGHT`, `ORTHOGONAL`, or `CURVED`), arrowheads, and the style used for "OR" dependency groups (dashed by default — this is the sole visual signal that a group is an OR rather than an AND).
 
-`[panel]` controls which sections appear in a stage's detail window: stage dependencies, items, XP, advancements, kills, stats, scoreboard, triggers, unlocks, and description — each independently toggleable.
+`[panel]` controls which sections appear in a stage's detail window: stage dependencies, items, XP, advancements, kills, stats, scoreboard, triggers, unlocks, and description — each independently toggleable. Sections without a switch of their own — item tags, and anything an addon contributes — are always shown; the seven requirement switches map onto config values that only exist for those seven.
 
 ## Node Styling
 

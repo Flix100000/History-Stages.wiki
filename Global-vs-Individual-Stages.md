@@ -23,7 +23,7 @@ Not every lock type works in both modes. Pick the wrong stage type and your lock
 | Entities, `spawnlock` (mob does not spawn at all) | yes | no |
 | Merchant offers (`trades` → `offers`) | yes | yes |
 | Merchant professions and levels (`trades` → `professions`, `levels`) | yes | yes |
-| Recipes (lock specific recipe IDs) | yes | yes, at four stations |
+| Recipes (lock specific recipe IDs) | yes | yes, at manned stations |
 | Loot tables (replace/remove in chests and drops) | yes | yes |
 | Enchantments | yes | yes |
 | `lose_on_death` | no | yes |
@@ -32,7 +32,7 @@ Not every lock type works in both modes. Pick the wrong stage type and your lock
 
 Fluids work in both, because a fluid is only ever asked about with a player at hand. The one place that breaks down is the recipe side of a fluid lock on an individual stage: it only reaches the stations that know who is crafting, exactly as `recipes` does — see below. Furnaces, hoppers, autocrafters and most modded machines answer globally or not at all, and the mod writes a warning into the log when an individual stage asks for something they cannot answer.
 
-`recipes` used to sit next to it for the same reason, and since 6.0 it no longer does — but only halfway. The recipe lookup itself still carries no player; what changed is that four stations tell it who is standing at them. See [Per-player recipe locks](#per-player-recipe-locks-and-where-they-stop) for exactly where that reaches and where it stops.
+`recipes` used to sit next to it for the same reason, and since 6.0 it no longer does — but only halfway. The recipe lookup itself still carries no player; what changed is that a station with someone standing at it now says who that is. Four vanilla stations do, other mods can add their own, and everything else stays global. See [Per-player recipe locks](#per-player-recipe-locks-and-where-they-stop) for where that reaches and where it stops.
 
 `block_generation` is missing from the Individual column for the same class of reason: world generation happens once, permanently, for the whole world — there is no per-player chunk to gate. `lose_on_death` is the mirror case: it only makes sense for individual stages, since there is no single player whose death should relock a stage shared by the whole server.
 
@@ -54,7 +54,7 @@ While the stage is locked, every recipe whose output is the locked item is filte
 
 The item cannot be produced. No one on the server can craft it. JEI and EMI show a lock overlay, or hide the recipe entirely if `hideLockedItemsInJei` or `hideLockedRecipesInJei` is on. The `recipes` field works as a more surgical tool on top of this, removing specific recipe IDs by hand when you only want one of several variants gone.
 
-One exception: if the item entry has a `lockActions` field that leaves out `"recipe"` (say `["use"]`), the recipe stays active. The default, with no `lockActions` field, locks everything including the recipe.
+One exception: an item entry can leave `recipe` out of the lock. `unlock_actions` lists the actions that stay **free**, so `"unlock_actions": ["recipe"]` keeps the recipe craftable while everything else about the item stays gated. An entry with no `unlock_actions` at all locks every action, the recipe included.
 
 **Individual stage: the item refuses to land in the inventory.**
 
@@ -69,7 +69,7 @@ So the recipe still exists, but a locked player cannot have the item. They canno
 
 ### Per-player recipe locks, and where they stop
 
-Since 6.0 the `recipes` field also works inside an individual stage, and so does an item lock whose `lockActions` includes `"recipe"`. Both are gated per player at the stations that know who is standing at them:
+Since 6.0 the `recipes` field also works inside an individual stage, and so does an item entry whose `recipe` action is locked. Both are gated per player at the stations that know who is standing at them:
 
 - Crafting table
 - The 2×2 grid in the player's own inventory
@@ -83,7 +83,9 @@ At those four, an individual stage does exactly what a global one does: the resu
 - Furnace, blast furnace, smoker, campfire
 - Brewing stand
 - The crafter block, hopper feeds, and mod autocrafters
-- Any mod station with its own menu that does not go through one of the four above
+- Any mod station with its own menu whose recipe type has not been registered as per-player-gateable
+
+**Another mod can add to that list.** Since 6.0.0 a mod may declare one of its own recipe types per-player-gateable, and the editor then offers it like the built-in three. That is a promise about the mod's own station — that a player is standing at it and that our hooks see them — so the list above is the vanilla floor rather than the whole of it. → [Addon Development](Addon-Development).
 
 **This means a recipe locked by an individual stage can still be produced in an autocrafter.** That is acceptable for progression design — a professions system, a research tree — and it is not cheat protection. If you need something to be truly unobtainable, use a global stage.
 
@@ -116,38 +118,40 @@ This is why player A can be wandering through the End while player B is still sc
 
 ### Stage dependencies
 
-A stage can require a list of conditions before it can be researched. The in-game editor shows a different set of dependency types depending on the stage type.
+A stage can require a list of conditions before it can be researched. Which kinds the editor offers depends on the stage type, and the split is not arbitrary: a per-player condition needs a clearly defined researcher. An individual scroll has a fixed owner from the moment research starts, so the check always knows whose advancements to read. A global scroll has no owner.
 
-**Global stages** can only depend on three things:
+**Both stage types** can use:
 
 - Items deposited at the pedestal
-- Other global stages being unlocked
+- Item tags deposited at the pedestal
+- Another global stage being unlocked
 - An individual stage being unlocked (collective check, see below)
+- A scoreboard objective, compared against a named score holder
 
-**Individual stages** support those three plus five per-player conditions:
+**Individual stages** add four that need a specific player:
 
 - Advancements the player has finished
 - XP level, with an option to consume the levels at deposit time
 - Entity kill counts
-- Custom stats
-- Scoreboard objective values (compared against the player's own score or a named score holder)
+- Tracked statistics
 
-The split exists because per-player conditions need a clearly defined "researcher". An individual scroll has a fixed owner from the moment research starts, so the check always knows which player to look at. A global scroll has no owner, so there is no single player to check those conditions against.
+A scoreboard condition works on a global stage because it can name the holder it reads. Left without one it falls back to the acting player, which on a global stage is whoever happens to be at the pedestal — so name the holder when you use it there.
 
-If you edit JSON files by hand, the runtime checker will still evaluate per-player conditions on a global stage. It just falls back on whoever last opened the pedestal menu, which is exactly why the editor leaves them out.
+If you write a per-player condition into a global stage by hand, the editor will not show it, but nothing strips it out either: the checker simply skips the kinds that scope cannot answer, rather than measuring them against whoever last opened the pedestal.
 
 **The `individual_stages` dependency is collective**
 
-It does not target a specific player. The `mode` field picks the scope:
+It does not target one named player. The `mode` field picks whose stage is read:
 
-- `all_online`: every currently online player must have the individual stage unlocked.
-- `all_ever`: every player the server has ever tracked must have it.
+- `all_online` — every currently online player must have it.
+- `all_ever` — every player the server has ever seen must have it.
+- `player` — only whoever is doing the research. **Individual stages only.**
 
-It is the only dependency type that gates progression on the whole player base instead of a single researcher. Useful for "no one moves on until everyone is ready" style mechanics.
+The first two are what "nobody moves on until everyone is ready" is spelled with. `player` is the ordinary personal prerequisite, and it is deliberately not offered on a global stage: a global stage unlocks once for everybody, so a personal gate would let the first qualifying player open it for the whole server, including everyone without the prerequisite. That reads as "everyone needs it" and does the opposite.
 
 ## Dual-Phase: when both lists target the same content
 
-If the same item, tag, mod, dimension, structure, `attacklock` or `recipes` entry appears in a global stage and in an individual stage, History Stages turns on the **Dual-Phase Lock** for it automatically.
+If the same entry appears in a global stage and in an individual stage, History Stages turns on the **Dual-Phase Lock** for it automatically. Every category takes part except two: `mod_exceptions`, which carves holes rather than locking, and `spawnlock`, which has no individual side to overlap with. So items, fluids, tags, mods, recipes, dimensions, structures, biomes, zones, attack and interaction locks, and all three trade categories are all covered.
 
 1. Phase 1 (Global): locked for everyone until the global stage is unlocked server-wide. The recipe is also blocked during this phase, see above.
 2. Phase 2 (Individual): once the global unlock happens, the recipe becomes craftable again, but each player still cannot use or pick up the item until they unlock their individual stage themselves.
@@ -156,8 +160,8 @@ Dual-phase entries get a `[Dual]` badge in the in-game editor and their own lock
 
 ## Pitfalls
 
-- Same stage ID in both folders → the individual one is dropped. Global always wins on an ID collision. The debug log shows an error, and the individual stage simply does not load.
-- Recipe locks in an individual stage reach four stations only. A furnace or an autocrafter ignores them — see [Per-player recipe locks](#per-player-recipe-locks-and-where-they-stop). Before 6.0 they were stripped out at load time entirely; they are now kept.
+- Stage IDs must be unique **within** a tree, not across the two. Two files called `iron_age.json` in different subfolders of `global/` collide: the alphabetically first path is kept, the other is skipped with an error in the debug log. The same ID in `global/` *and* in `individual/` is a different matter — both load, and that is exactly how a [dual-phase lock](#dual-phase-when-both-lists-target-the-same-content) is written.
+- Recipe locks in an individual stage reach the stations with a player standing at them — four in vanilla, more if a mod registers its own. A furnace or an autocrafter ignores them; see [Per-player recipe locks](#per-player-recipe-locks-and-where-they-stop). Before 6.0 they were stripped out at load time entirely; they are now kept.
 - An individual item lock does not touch the recipe. Other players can craft the item right next to a locked player without anything happening. The lock only kicks in when the locked player tries to obtain or use the item.
 - Individual unlocks do not apply retroactively. `/history individual unlock @a stage_x` only reaches players who are online at that moment. Anyone joining later has to be unlocked separately, or has to clear a dependency chain on their own.
 - `/history reload` does not change any unlock state. It only re-reads stage definitions. If you rename a stage, every unlock on the old ID is gone.

@@ -520,7 +520,7 @@ Every list is optional — leave out what the group does not use. An `addons` bl
 | `stats` | A tracked statistic has reached `min_value`. |
 | `scoreboard` | An objective satisfies a comparison. `op` is one of `>=`, `<=`, `==`, `>`, `<`, `!=`. Without `score_holder`, the acting player's own score is read. |
 
-Requirements that need a single player to measure — kills, advancements, statistics — are skipped on a global stage rather than checked against whoever happened to trigger it.
+Four of these need a single player to measure and are therefore **individual-only**: `advancements`, `xp_level`, `entity_kills` and `stats`. Written into a global stage by hand they are skipped rather than checked against whoever happened to trigger it. The rest — items, item tags, stages, individual stages and scoreboard — work in both scopes. → [Requirements](Requirements) has the same split from the addon side.
 
 #### AND, OR, and where the line runs
 
