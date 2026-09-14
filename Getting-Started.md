@@ -29,7 +29,7 @@ An example of a basic "Bronze Age" stage that locks iron-related content:
   "display_name": "Bronze Age",
   "research_time": 60,
   "items": ["minecraft:iron_ingot"],
-  "tags": ["forge:ores/iron"],
+  "tags": ["c:ores/iron"],
   "recipes": ["minecraft:iron_pickaxe"]
 }
 ```

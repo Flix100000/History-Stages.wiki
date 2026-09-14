@@ -32,8 +32,8 @@ This example shows how to lock entire categories of items using tags and how to 
   "display_name": "Industrial Era",
   "research_time": 120,
   "tags": [
-    "forge:ores/copper",
-    "forge:ingots/copper"
+    "c:ores/copper",
+    "c:ingots/copper"
   ],
   "mods": [
     "create"
@@ -108,7 +108,7 @@ This example demonstrates how `unlock_actions` can restrict only specific intera
   ],
   "tags": [
     {
-      "id": "forge:ingots/iron",
+      "id": "c:ingots/iron",
       "unlock_actions": ["pickup"]
     }
   ]
@@ -269,7 +269,7 @@ This example combines multiple locking mechanisms into a single, complex stage d
     "minecraft:ender_eye"
   ],
   "tags": [
-    "forge:end_stones"
+    "c:end_stones"
   ],
   "recipes": [
     "minecraft:end_crystal"

@@ -16,7 +16,7 @@ Below is a comprehensive list of fields available in a stage JSON file, along wi
 | `icon` | String | An optional item ID shown as the icon in unlock toast notifications. If omitted, it falls back to the global `defaultStageIcon` config. | `"minecraft:iron_ingot"` |
 | `items` | List of Strings/Objects | A list of item IDs or objects with `id` and `nbt` criteria to be locked. This field supports NBT-specific locking for fine-grained control. | `["minecraft:iron_ingot"]` |
 | `fluids` | List of Strings/Objects | Fluid IDs to be locked. An entry gates what a stack is *carrying*, not what it is, so one fluid covers every bucket and tank item that holds it. Entries can be objects with an `id` and an optional `unlock_actions` field. | `["minecraft:lava"]` |
-| `tags` | List of Strings/Objects | A list of item tags (e.g., `forge:ores/iron`) that, when locked, will prevent interaction with any item belonging to that tag. Entries can also be objects with an `id`, an optional `nbt`/`components` criterion (to match only tag members with specific NBT data), and an optional `unlock_actions` field. | `["forge:ores/iron"]` |
+| `tags` | List of Strings/Objects | A list of item tags (e.g., `c:ores/iron`) that, when locked, will prevent interaction with any item belonging to that tag. Entries can also be objects with an `id`, an optional `nbt`/`components` criterion (to match only tag members with specific NBT data), and an optional `unlock_actions` field. | `["c:ores/iron"]` |
 | `mods` | List of Strings | A list of mod IDs (e.g., `mekanism`) that, when locked, will prevent interaction with all items originating from that specific mod. | `["mekanism"]` |
 | `mod_exceptions` | List of Strings/Objects | A list of specific item IDs or NBT-defined items to be excluded from mod-level locking. This allows for selective unlocking within a globally locked mod. | `["mekanism:configurator"]` |
 | `recipes` | List of Strings | A list of recipe IDs (e.g., `minecraft:iron_pickaxe`) that will be displayed with a "Locked" overlay in JEI/EMI, indicating they cannot be crafted until the stage is unlocked. | `["minecraft:iron_pickaxe"]` |
@@ -77,9 +77,9 @@ Tag entries support the same `nbt` and `components` criteria as item entries. Wh
 ```json
 {
   "tags": [
-    "forge:tools/swords",
+    "minecraft:swords",
     {
-      "id": "forge:tools/swords",
+      "id": "minecraft:swords",
       "nbt": {
         "components": {
           "minecraft:enchantments": { "minecraft:sharpness": 5 }
@@ -131,7 +131,7 @@ The field lists the actions that are **not** locked — every other action remai
   ],
   "tags": [
     {
-      "id": "forge:ingots/iron",
+      "id": "c:ingots/iron",
       "unlock_actions": ["pickup"]
     }
   ]
