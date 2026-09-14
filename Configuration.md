@@ -101,6 +101,14 @@ Off by default, unlike the dimension and mob switches. Those answer "why can I n
 | `showSilverLockIcons` | `true` | Silver lock icon on items locked by individual stages. |
 | `showIndividualTooltips` | `true` | Tooltip information for items locked by individual stages. |
 
+### `[recipe_book]`
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `hideLockedRecipesInBook` | `true` | Hide locked recipes from the **vanilla** recipe book at the crafting table. Covers both halves of recipe gating: a recipe id named on a stage, and an item whose locked actions include `recipe`. |
+
+**This is a change from before 6.0.0**, where a locked recipe stayed visible in the book and simply refused to craft. Turning it off restores that. The book belongs to one player, so it is filtered per player — an individual stage reaches it.
+
 ### `[jei_hiding]`
 
 | Setting | Default | Description |

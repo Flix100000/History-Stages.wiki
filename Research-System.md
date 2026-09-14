@@ -18,9 +18,9 @@ The Research Pedestal is available in four tiers, allowing modpack creators to g
 | Tier | Block | Notes |
 | :--- | :--- | :--- |
 | **Tier I** | `historystages:research_pedestal` | The basic single-block pedestal. |
-| **Tier II** | `historystages:research_pedestal_tier2` | Enhanced single-block variant. |
-| **Tier III** | `historystages:multiblock_research_pedestal_tier3` | Multi-block structure centered on the pedestal block. |
-| **Tier IV** | `historystages:multiblock_research_pedestal_tier4` | Larger multi-block structure for end-game research. |
+| **Tier II** | `historystages:research_pedestal_tier_2` | Enhanced single-block variant. |
+| **Tier III** | `historystages:research_pedestal_tier_3` | Wider, multi-block-looking pedestal. |
+| **Tier IV** | `historystages:research_pedestal_tier_4` | The largest, for end-game research. |
 
 Each tier is its own block; placing a higher-tier pedestal does not require dismantling the previous one. The active pedestal's tier is used for both stage gating and booster matching (see below).
 
