@@ -1,8 +1,5 @@
 # History Stages Wiki
 
-> **This wiki has moved.** The current documentation is at
-> https://flix100000.github.io/History-Stages-wiki/ — this page is kept only so old links don't 404.
-
 **History Stages** is a progression and gatekeeping mod for Minecraft on Forge, NeoForge, and Fabric. It provides a framework for modpack creators to implement custom progression systems by locking game content behind research stages.
 
 > **Note:** This wiki is always aligned with the latest version of the mod. Please be aware that the 1.19.X versions will not receive any further updates for the time being.
