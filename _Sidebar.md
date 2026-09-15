@@ -1,5 +1,8 @@
 # History Stages Wiki
 
+**[→ Current documentation](https://historystages.github.io)**
+(these pages are no longer updated)
+
 ## General
 *   [Home](Home)
 *   [Getting Started](Getting-Started)
